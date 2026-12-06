@@ -370,11 +370,41 @@ footer{background:#000;border-top:1px solid #ffffff12}
 .proj>div:last-child>.media{width:100%;height:100%;object-fit:contain;border-radius:8px;grid-area:1/1}
 .proj>div:last-child>.media.dark{border-radius:8px}
 
-.spot{margin-top:18px;max-width:440px}
-.spot.nosp{display:none}
-.spframe{height:0;overflow:hidden;transition:height .3s ease,margin .3s ease;border-radius:12px}
-.spframe.on{height:80px}
-.spframe iframe{display:block;border:0;border-radius:12px}
+
+/* off the clock */
+.offc{background:#111113}
+.offc h2{font-size:clamp(40px,6vw,88px);font-weight:500;letter-spacing:-.05em;line-height:.95;margin:0 0 clamp(28px,4vw,48px)}
+.hob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.hc{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;min-height:250px;padding:26px;border-radius:24px;background:#18181b;border:1px solid #ffffff0f;color:var(--ink);font:inherit;text-decoration:none;cursor:pointer;overflow:hidden;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.hc:hover{transform:translateY(-4px);background:#1d1d21;border-color:#ffffff24}
+.hc:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hc .ic{font-size:34px;line-height:1;transition:transform .2s ease}
+.hc h3{margin:6px 0 0;font:500 24px/1.1 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em}
+.hc p{margin:0;color:#b9b4bf;font-size:15px;line-height:1.5}
+.hc .act{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);min-height:30px}
+.hc .tap{border:1px solid #ffffff24;border-radius:99px;padding:6px 12px;color:var(--ink)}
+.hc:hover .tap{border-color:var(--ink)}
+#jabs{font:600 13px Inter,sans-serif;color:var(--ink)}
+#hBox.hit{animation:jab .28s ease}
+#hBox.hit .ic{animation:punch .28s ease}
+@keyframes punch{40%{transform:translateX(22px) rotate(-12deg) scale(1.2)}}
+@keyframes jab{30%{transform:translateX(-6px) rotate(-1deg)}60%{transform:translateX(4px)}}
+#hNap .zz{position:absolute;right:26px;top:26px;font:600 18px 'Inter Tight',sans-serif;color:var(--ink);opacity:0;pointer-events:none}
+#hNap .zz i{font-style:normal;display:inline-block;margin-left:2px}
+#hNap.on{background:#0c0c0e;border-color:#ffffff14}
+#hNap.on h3,#hNap.on p,#hNap.on .ic{opacity:.45}
+#hNap.on .zz{opacity:1}
+#hNap.on .zz i{animation:zz 1.8s ease-in-out infinite}
+#hNap.on .zz i:nth-child(2){animation-delay:.3s}#hNap.on .zz i:nth-child(3){animation-delay:.6s;font-size:24px}
+@keyframes zz{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-8px);opacity:1}}
+.hand{display:inline-flex;gap:6px}
+.hand span{display:inline-grid;place-items:center;width:34px;height:46px;border-radius:6px;background:#f4f1ec;color:#111;font:600 14px/1 'Inter Tight',sans-serif;animation:deal .3s ease both}
+.hand span.r{color:#c4302b}
+.hand span:nth-child(2){animation-delay:.08s}
+@keyframes deal{from{opacity:0;transform:translateY(-10px) rotate(-8deg)}}
+#hMus:hover .ic{animation:bop .5s ease-in-out infinite alternate}
+@keyframes bop{to{transform:rotate(-10deg) translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.hc,.hc .ic,#hBox.hit,#hBox.hit .ic,#hNap.on .zz i,.hand span,#hMus:hover .ic{animation:none!important;transition:none}}
 </style>
 </head>
 <body>
@@ -397,9 +427,6 @@ footer{background:#000;border-top:1px solid #ffffff12}
     <div class="row">
       <button class="btn hot" id="play" aria-pressed="false"><span class="eq"><b></b><b></b><b></b></span><span>Drop the needle</span></button>
       <a class="btn" href="#portfolio" data-lock>Full portfolio ↗</a>
-    </div>
-    <div class="spot" id="spot">
-      <div class="spframe" id="spframe"><div id="spEmbed"></div></div>
     </div>
   </div>
 </header>
@@ -439,6 +466,39 @@ footer{background:#000;border-top:1px solid #ffffff12}
   </div>
 </section>
 
+<section class="band offc" id="off" aria-labelledby="offh">
+  <div class="wrap">
+    <p class="lbl">What I do outside of work</p>
+    <h2 id="offh">Off the clock.</h2>
+    <div class="hob">
+      <button type="button" class="hc" id="hBox" aria-describedby="hBoxT">
+        <span class="ic" aria-hidden="true">🥊</span>
+        <h3>Boxing</h3>
+        <p id="hBoxT">Getting punched in the face is a great way to stop overthinking a design review.</p>
+        <span class="act"><span class="tap">Tap to jab</span><b id="jabs" aria-live="polite"></b></span>
+      </button>
+      <button type="button" class="hc" id="hNap" aria-pressed="false">
+        <span class="ic" aria-hidden="true">😴</span>
+        <h3>Naps</h3>
+        <p>Twenty minutes, no alarm snoozing. I take this more seriously than my calendar does.</p>
+        <span class="act"><span class="tap" id="napT">Tap to nap</span></span>
+        <span class="zz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
+      </button>
+      <a class="hc" id="hMus" href="https://open.spotify.com/artist/2wVExA0S3l1d42jnnXAsY0" target="_blank" rel="noopener">
+        <span class="ic" aria-hidden="true">🎧</span>
+        <h3>Making music</h3>
+        <p>I make house music as Sidmix. Hence the record at the top of this page.</p>
+        <span class="act"><span class="tap">Listen on Spotify ↗</span></span>
+      </a>
+      <button type="button" class="hc" id="hPok">
+        <span class="ic" aria-hidden="true">🃏</span>
+        <h3>Poker</h3>
+        <p>Reading people is half of UX research. The other half is knowing when to fold.</p>
+        <span class="act"><span class="tap">Tap to deal</span><span class="hand" id="hand" aria-live="polite"></span></span>
+      </button>
+    </div>
+  </div>
+</section>
 <section class="band cta">
   <div class="wrap ctaw">
     <h2>The details live in the full portfolio.</h2>
@@ -467,7 +527,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- audio ---------- */
-const VOL=.2; // overall level for the beat, scratch, horn and rewind (was .5)
+const VOL=.3; // overall level for the beat, scratch, horn and rewind
 let ac=null,playing=false,nextT=0,step=0,timer=null,beatTimes=[],pitch=1;
 const BASE=120;
 let nb,master,bus,scrG=null,scrF=null;
@@ -493,23 +553,18 @@ function horn(){
     for(const hz of [466,587,698]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(hz,t0);if(k===2)o.frequency.linearRampToValueAtTime(hz*.94,t0+len);o.connect(f);o.start(t0);o.stop(t0+len)}}
 }
 function rewind(){
-  if(src==='spotify'&&sp){sp.seek(0);toast('Pull up! Rewind ↺');return}if(!ac)return;const t=ac.currentTime;
+  if(!ac)return;const t=ac.currentTime;
   bus.frequency.cancelScheduledValues(t);bus.frequency.setValueAtTime(20000,t);bus.frequency.exponentialRampToValueAtTime(300,t+.45);bus.frequency.exponentialRampToValueAtTime(20000,t+.9);
   const s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(5000,t);f.frequency.exponentialRampToValueAtTime(200,t+.6);
   const g=ac.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+.72);
   if(playing){clearInterval(timer);step=0;nextT=t+.75;timer=setInterval(sched,25)}
   toast('Pull up! Rewind ↺');
 }
-let src='spotify',sp=null,spReady=false,spStarted=false,spOn=false,quiet=false,songI=0,ending=false;
-// Sidmix songs, played in this order; the next one starts when a song ends
-const SONGS=['spotify:track:1zSwQHH5I7icCKVzVKMq9V']; // OK Fred, by Sidmix
-function nextSong(){if(!sp)return;songI=(songI+1)%SONGS.length;quiet=true;setTimeout(()=>quiet=false,1500);sp.loadUri(SONGS[songI]);spStarted=true;setTimeout(()=>{sp.play();if(!playing){playing=true;paint(true)}},400)}
-
+const src='beat';
 function beat(on){
   if(on){try{initAudio();ac.resume();bus.frequency.cancelScheduledValues(ac.currentTime);bus.frequency.setValueAtTime(20000,ac.currentTime);master.gain.setTargetAtTime(VOL,ac.currentTime,.02);nextT=ac.currentTime+.35;step=0;clearInterval(timer);timer=setInterval(sched,25)}catch(e){}}
   else{clearInterval(timer);if(master&&ac){master.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{if(!(playing&&src==='beat')&&master)master.gain.value=VOL},300)}}
 }
-function spotify(on){if(!sp)return;quiet=true;setTimeout(()=>quiet=false,800);if(on){spStarted?sp.resume():sp.play();spStarted=true}else sp.pause()}
 function paint(on){
   for(const b of [$('#play'),$('#play2')]){b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)}
   $('#play span:last-child').textContent=on?'Lift the needle':'Drop the needle';
@@ -517,26 +572,8 @@ function paint(on){
 }
 function setPlay(on){
   playing=on;paint(on);
-  if(src==='spotify'&&spReady){beat(false);spotify(on)}else{if(spReady&&spOn)spotify(false);beat(on)}
+  beat(on);
 }
-function setSrc(v){
-  if(v==='spotify'&&!spReady)return;
-  const was=playing;if(was)setPlay(false);
-  src=v;
-  $('#spframe').classList.toggle('on',v==='spotify');
-  if(was)setPlay(true);
-}
-
-// Spotify's embed player; if it can't load, the record falls back to the built-in beat
-window.onSpotifyIframeApiReady=api=>{
-  api.createController($('#spEmbed'),{uri:SONGS[0],width:'100%',height:80},c=>{
-    sp=c;
-    c.addListener('ready',()=>{spReady=true;$('#spot').classList.add('ready');$('#spframe').classList.toggle('on',src==='spotify')});
-    c.addListener('playback_update',e=>{spOn=!e.data.isPaused;const d=e.data;if(d.duration>0&&d.isPaused&&d.position>=d.duration-1200&&!ending&&src==='spotify'&&playing){ending=true;setTimeout(()=>ending=false,3000);nextSong();return}if(quiet||src!=='spotify')return;if(spOn!==playing){playing=spOn;paint(spOn)}});
-  });
-};
-(()=>{const t=document.createElement('script');t.src='https://open.spotify.com/embed/iframe-api/v1';t.async=true;t.onerror=()=>setSrc('beat');document.head.appendChild(t);
-  setTimeout(()=>{if(!spReady){src='beat';$('#spot').classList.add('nosp')}},6000)})();
 $('#play').addEventListener('click',()=>setPlay(!playing));
 $('#play2').addEventListener('click',()=>setPlay(!playing));
 
@@ -683,6 +720,19 @@ layout();
 if(document.fonts)document.fonts.ready.then(()=>draw(0));
 requestAnimationFrame(loop);
 
+
+/* ---------- off the clock ---------- */
+(()=>{
+  const box=$('#hBox'),jabT=$('#jabs');let n=0;
+  const jabLines=['','1 jab','2 jabs. Combo.','3. That\u2019s a round.','4. Okay, champ.','5. Someone call the ref.'];
+  box.addEventListener('click',()=>{n++;jabT.textContent=n<jabLines.length?jabLines[n]:`${n}. You\u2019ve made your point.`;box.classList.remove('hit');void box.offsetWidth;box.classList.add('hit');try{initAudio();ac.resume();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(60,t+.08);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(master);o.start(t);o.stop(t+.14)}catch(_){}});
+  const nap=$('#hNap'),napT=$('#napT');
+  nap.addEventListener('click',()=>{const on=!nap.classList.contains('on');nap.classList.toggle('on',on);nap.setAttribute('aria-pressed',on);napT.textContent=on?'Do not disturb. Tap to wake':'Tap to nap'});
+  const suits=['\u2660','\u2665','\u2666','\u2663'],ranks=['A','K','Q','J','10','9','8','7','6','5','4','3','2'];
+  const hand=$('#hand');
+  $('#hPok').addEventListener('click',()=>{let a,b;do{a=[ranks[Math.random()*13|0],suits[Math.random()*4|0]];b=[ranks[Math.random()*13|0],suits[Math.random()*4|0]]}while(a.join()===b.join());
+    hand.innerHTML=[a,b].map(([r,su])=>`<span class="${su==='\u2665'||su==='\u2666'?'r':''}" aria-label="${r} of ${({'\u2660':'spades','\u2665':'hearts','\u2666':'diamonds','\u2663':'clubs'})[su]}">${r}${su}</span>`).join('')});
+})();
 /* ---------- count ups ---------- */
 {
  const io=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;io.unobserve(en.target);if(RM)continue;const el=en.target,to=+el.dataset.to,dp=+(el.dataset.dp||0),t0=performance.now();
