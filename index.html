@@ -497,17 +497,21 @@ footer{background:#000;border-top:1px solid #ffffff12}
 .press a{font:500 13px Inter,sans-serif;color:var(--ink);text-decoration:none;border:1px solid #ffffff24;border-radius:99px;padding:6px 12px;transition:border-color .2s,background .2s,transform .2s}
 .press a:hover{border-color:var(--ink);background:#ffffff0d;transform:translateY(-2px)}
 
-.chat{margin-top:clamp(40px,5vw,64px)}
-.msgs{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.chat{margin-top:22px}
+.chat .ck{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.onstage{margin:22px 0 0;max-width:340px}
+.onstage img{display:block;width:100%;height:auto;border-radius:14px}
+.onstage figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.msgs{display:flex;flex-direction:column;gap:8px}
 .msg{display:flex;align-items:flex-end;gap:10px;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .4s ease,transform .45s cubic-bezier(.3,1.4,.5,1)}
 .msg.in{opacity:1;transform:none}
 .msg .av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2a2a2e;color:var(--mute);font:600 12px Inter,sans-serif}
-.msg p{margin:0;padding:11px 15px;border-radius:18px 18px 18px 6px;background:#232327;font-size:15.5px;line-height:1.45;max-width:34em}
+.msg p{margin:0;padding:9px 13px;border-radius:16px 16px 16px 5px;background:#232327;font-size:14px;line-height:1.45;max-width:34em}
 .msg.me{justify-content:flex-end}
 .msg.me p{background:var(--ink);color:#0b0b0c;border-radius:18px 18px 6px 18px}
 .msg:hover p{transform:translateY(-2px)}
 .msg p{transition:transform .2s}
-.typing{display:flex;gap:4px;padding:12px 14px;border-radius:18px;background:#232327;width:max-content;margin-left:40px;opacity:0;transition:opacity .3s}
+.typing{display:flex;gap:4px;padding:10px 12px;border-radius:16px;background:#232327;width:max-content;margin-left:40px;opacity:0;transition:opacity .3s}
 .typing.on{opacity:1}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:tdot 1.2s ease-in-out infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
@@ -553,8 +557,12 @@ footer{background:#000;border-top:1px solid #ffffff12}
     <div class="phead"><div><p class="lbl">Work and the path here</p><h2>From film sets to frontier AI.</h2></div><a class="btn" href="#portfolio" data-lock>Full portfolio ↗</a></div>
     <ol class="tline">
       <li class="ti big" id="genviewer"><span class="yr2">2026</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Generative Viewers</h3><p class="one">Product pages that Google generates in real time from what you asked, so the page answers your question instead of showing everyone the same thing.</p><p class="num"><b>+18%</b><span>coverage</span></p></div><div><img class="media" src="media/gv.jpg" alt="Generated product viewers for a sneaker, a stroller, a jacket, an outfit and sofas" width="2000" height="1001" decoding="async"></div></div></li>
-      <li class="ti big" id="chirpy"><span class="yr2">2026</span><div class="proj"><div class="pt"><p class="meta">Side project, designed and built</p><h3>Chirpy</h3><p class="one">Voice-to-text for Googlers: speak into any app, and Gemini Flash turns it into clean, formatted text.</p><p class="num"><b>4×</b><span>faster prompting</span></p><p class="press"><a href="https://github.com/ssiddharthsoni-spec/chirpy" target="_blank" rel="noopener">GitHub ↗</a></p></div><div><video class="media dark" src="media/chirpy.mp4" poster="media/chirpy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dictating a prompt with Chirpy: spoken words turn into a formatted, numbered request"></video><img class="media still dark" src="media/chirpy-poster.jpg" alt="Chirpy"></div></div></li>
-      <li class="ti big" id="tryon"><span class="yr2">2025</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Try on You</h3><p class="one">Shoppers see clothes on a photo of themselves. Taken from engineering demo to the Google I/O stage in four months.</p><p class="num"><b>I/O 2025</b><span>launch</span></p><p class="press"><a href="https://www.youtube.com/watch?v=o8NiE3XMPrM" target="_blank" rel="noopener">Google I/O ’25 keynote ↗</a><a href="https://blog.google/products/shopping/google-shopping-ai-mode-virtual-try-on-update/" target="_blank" rel="noopener">Google blog ↗</a><a href="https://techcrunch.com/2025/05/20/google-adds-ai-powered-shopping-features-for-discovery-and-easy-check-out" target="_blank" rel="noopener">TechCrunch ↗</a></p></div><div><video class="media" src="media/toy.mp4" poster="media/toy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Try on You: a model wearing different garments, and the try-on button on a product page"></video><img class="media still" src="media/toy-poster.jpg" alt="Try on You"></div></div></li>
+      <li class="ti big" id="chirpy"><span class="yr2">2026</span><div class="proj"><div class="pt"><p class="meta">Side project, designed and built</p><h3>Chirpy</h3><p class="one">Voice-to-text for Googlers: speak into any app, and Gemini Flash turns it into clean, formatted text.</p><p class="num"><b>4×</b><span>faster prompting</span></p><p class="press"><a href="https://github.com/ssiddharthsoni-spec/chirpy" target="_blank" rel="noopener">GitHub ↗</a></p><div class="chat" id="chat"><p class="ck">From Googlers using it</p><div class="msgs">
+<div class="msg"><b class="av" aria-hidden="true">G</b><p>Yay, it’s working. I just dictated this message! Thanks so much for building this!</p></div>
+<div class="msg"><b class="av" aria-hidden="true">G</b><p>As a refugee of superwhisper (blocked), Chirp is as good as that, which saves me tons of time typing.</p></div>
+<div class="msg"><b class="av" aria-hidden="true">G</b><p>having a good dictation app has been my #1 feature request the past 6 months</p></div>
+<div class="typing" aria-hidden="true"><i></i><i></i><i></i></div></div></div></div><div><video class="media dark" src="media/chirpy.mp4" poster="media/chirpy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dictating a prompt with Chirpy: spoken words turn into a formatted, numbered request"></video><img class="media still dark" src="media/chirpy-poster.jpg" alt="Chirpy"></div></div></li>
+      <li class="ti big" id="tryon"><span class="yr2">2025</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Try on You</h3><p class="one">Shoppers see clothes on a photo of themselves. Taken from engineering demo to the Google I/O stage in four months.</p><p class="num"><b>I/O 2025</b><span>launch</span></p><p class="press"><a href="https://www.youtube.com/watch?v=o8NiE3XMPrM" target="_blank" rel="noopener">Google I/O ’25 keynote ↗</a><a href="https://blog.google/products/shopping/google-shopping-ai-mode-virtual-try-on-update/" target="_blank" rel="noopener">Google blog ↗</a><a href="https://techcrunch.com/2025/05/20/google-adds-ai-powered-shopping-features-for-discovery-and-easy-check-out" target="_blank" rel="noopener">TechCrunch ↗</a></p><figure class="onstage"><img src="media/stage.jpg" alt="Siddharth on stage presenting Try on You at Poshfest" loading="lazy" width="881" height="613"><figcaption>On stage at Poshfest, San Jose, 2025</figcaption></figure></div><div><video class="media" src="media/toy.mp4" poster="media/toy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Try on You: a model wearing different garments, and the try-on button on a product page"></video><img class="media still" src="media/toy-poster.jpg" alt="Try on You"></div></div></li>
       <li class="ti big" id="spins"><span class="yr2">2024</span><div class="proj"><div class="pt"><p class="meta">UX lead, acting PM</p><h3>3D, 360 and generative video</h3><p class="one">Spins, generated videos and 3D models, so shoppers can see a product from every side before they buy.</p><p class="num"><b>1.1B+</b><span>impressions</span></p><p class="press"><a href="https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/" target="_blank" rel="noopener">Google Research ↗</a><a href="https://blog.google/products/shopping/google-generative-ai-marketing-features-may-2024/" target="_blank" rel="noopener">Google Marketing Live ’24 ↗</a></p></div><div><video class="media" src="media/spin.mp4" poster="media/spin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Product photos turned into a 360 spin, a generated video and a 3D model in a room"></video><img class="media still" src="media/spin-poster.jpg" alt="3D, 360 and generative video"></div></div></li>
       <li class="ti big" id="magi"><span class="yr2">2023</span><div class="proj"><div class="pt"><p class="meta">UX lead, apparel</p><h3>Magi</h3><p class="one">Google Shopping’s first LLM experience. I led UX for apparel, one of three launch verticals for the generative Search work that became AI Overviews.</p><p class="num"><b>1 of 3</b><span>launch verticals</span></p><p class="press"><a href="https://blog.google/products/search/generative-ai-search/" target="_blank" rel="noopener">Search Labs launch ↗</a><a href="https://blog.google/products/shopping/google-search-generative-ai-holiday-gifts/" target="_blank" rel="noopener">Apparel in SGE ↗</a></p></div><div><video class="media" src="media/magi.mp4" poster="media/magi-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Google search for a commuter bike turning into generative shopping results, then a follow-up for e-bikes in red"></video><img class="media still" src="media/magi-poster.jpg" alt="Magi generative shopping results"></div></div></li>
       <li class="ti big" id="trust"><span class="yr2">2020</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Merchant trust and local shopping</h3><p class="one">“In stock” and curbside signals during COVID-19, and trust signals that help people buy from stores they don’t know.</p><p class="num"><b>+50%</b><span>merchant viewer users</span></p><p class="press"><a href="https://blog.google/products/shopping/shop-safely-and-easily-stores-your-community/" target="_blank" rel="noopener">Local shopping ↗</a><a href="https://blog.google/products/shopping/shoptalk-2022/" target="_blank" rel="noopener">Trusted Store badge ↗</a></p></div><div><img class="media" src="media/trust.jpg" alt="The merchant page from 2020 to the 18-month vision" width="2048" height="1056" loading="lazy" decoding="async"></div></div></li>
@@ -606,27 +614,6 @@ footer{background:#000;border-top:1px solid #ffffff12}
       </button>
     </div>
 
-    <div class="tk-proof">
-      <figure class="stage2"><img src="media/stage.jpg" alt="Siddharth on stage presenting Try on You at Poshfest, with the Try it On slide on screen behind him" loading="lazy" width="881" height="613"><figcaption>Showing Try on You at Poshfest, the Poshmark conference, San Jose, 2025.</figcaption></figure>
-      <div class="qs2">
-        <p class="tk-k">What teammates said</p>
-        <blockquote>“Sid demonstrated his ability to partner closely with another design team (Local Shopping) and to create yet another framework (Unified Store Fronts) that was leveraged for both LSF and Brand Shops. His work aligned to how Eng teams were building the effort, and proved critical to keeping the effort on track.”<cite>Peer feedback, Local Storefront</cite></blockquote>
-        <blockquote>“By working closely with PM, Engineering, UXW, UXR and UXD from several teams and bringing cohesion to the broader local shopping experience, Sid evolved design systems in a way that affected several products.”<cite>Peer feedback, Local Storefront</cite></blockquote>
-        <blockquote>“He often encouraged us to lean into core user problems rather than making small surface-level improvements in quick succession.”<cite>Peer feedback, Local Storefront</cite></blockquote>
-      </div>
-    </div>
-
-    <div class="chat" id="chat">
-      <p class="tk-k">What Googlers said about Chirpy <span>Real messages, names left out</span></p>
-      <div class="msgs">
-        <div class="msg"><b class="av" aria-hidden="true">G</b><p>Yay, it’s working. I just dictated this message! Thanks so much for building this!</p></div>
-        <div class="msg"><b class="av" aria-hidden="true">G</b><p>As a refugee of superwhisper (blocked), Chirp is as good as that, which saves me tons of time typing.</p></div>
-        <div class="msg"><b class="av" aria-hidden="true">G</b><p>i also used it to transcribe a quote from a UXR live stream recently. cool stuff, sid!</p></div>
-        <div class="msg"><b class="av" aria-hidden="true">G</b><p>having a good dictation app has been my #1 feature request the past 6 months</p></div>
-        <div class="msg me"><p>Haha thanks! It’s not perfect either :)</p></div>
-        <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-      </div>
-    </div>
   </div>
 </section>
 <section class="band offc" id="off" aria-labelledby="offh">
