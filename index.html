@@ -58,7 +58,7 @@ nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap
 #deck{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
 .hero .wrap{position:relative;width:100%;pointer-events:none}
 .hero .wrap *{pointer-events:auto}
-.hero h1{font-size:clamp(56px,8.6vw,136px);font-weight:500;line-height:.92;letter-spacing:-.045em;max-width:8em}
+.hero h1{font-size:clamp(56px,7.4vw,124px);font-weight:500;line-height:.92;letter-spacing:-.045em;max-width:8em}
 .hero h1 i{color:var(--coral);font-style:normal}
 .hero .sub{font-size:clamp(18px,1.6vw,21px);max-width:26em;color:var(--mute);margin:26px 0 32px;font-weight:400}
 .hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
@@ -626,8 +626,6 @@ footer{background:#0b0a09!important;border-top-color:#ffffff0a!important}
 @media (prefers-reduced-motion:reduce){.ic svg *{animation:none!important;transition:none!important}}
 
 /* ---------- lighter, more color ---------- */
-.deckui{opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .4s ease,transform .4s ease}
-.deckui.live{opacity:1;transform:none;pointer-events:auto}
 .hero{--n:#0b0a09}
 .lt{--ink:#1a1815;--mute:#6f695f;color:var(--ink)}
 .stats{--edge:0%;--p:#ece6da;--c:#ece6da;--n:#f4f0e8}
@@ -707,9 +705,62 @@ nav.light .links a:hover{color:var(--ink);background:#0000000a}
 nav.light .btn{color:var(--ink);border-color:#00000024}
 nav.light .btn.on{background:var(--ink);color:#f6f3ed}
 nav.dark2{background:rgba(30,42,51,.7)!important}
+
+/* ---------- all light: airy, soft color ---------- */
+:root{--bg:#f8f5f0}
+body{background:#f8f5f0;color:#1a1815}
+.hero{--ink:#1a1815;--mute:#6f695f;color:var(--ink);background:radial-gradient(55% 60% at 72% 42%,#e6e0f6 0%,transparent 70%),radial-gradient(45% 50% at 12% 95%,#e2eef1 0%,transparent 70%),linear-gradient(180deg,#f8f5f0,#f6f1ea)!important}
+.hero:before{display:none}
+.hero h1 i{color:#b6aee0}
+.hero .btn{color:var(--ink);border-color:#00000024;background:#ffffff80}
+.hero .btn:hover{border-color:var(--ink);background:#fff}
+.hero .btn.hot{background:var(--ink);color:#f8f5f0;border-color:var(--ink)}
+.hero .btn.hot:hover{background:#000}
+.pads button{color:var(--ink);background:#ffffffb3;border-color:#00000018;backdrop-filter:blur(6px)}
+.pads button:hover{border-color:#00000040}
+.pads button.hit,.pads button.latch,.pads button:active{background:var(--ink);color:#f8f5f0;border-color:var(--ink)}
+.pads kbd{color:#8d877d;border-color:#00000020}
+.pads button.hit kbd,.pads button.latch kbd{color:#cfc9bf;border-color:#ffffff33}
+.stats{--p:#f6f1ea;--c:#f3eee6;--n:#faf8f4}
+#work{--p:#faf8f4;--c:#faf8f4;--n:#eaf1ec}
+.think{--p:#eaf1ec;--c:#e9f0ea;--n:#f5ece2}
+.offc{--p:#f5ece2;--c:#f6ede3;--n:#ebe9f6}
+.cta{--edge:22%;--p:#ebe9f6;--c:#e8e6f6;--n:#faf8f4;--ink:#1a1815;--mute:#6a6578;color:var(--ink)}
+.cta:before{background:radial-gradient(55% 70% at 20% 50%,#ffffff90,transparent 70%)!important}
+.cta h2 .sf{color:#7b72a8!important}
+.cta .btn.hot{background:var(--ink);color:#f8f5f0;border-color:var(--ink)}
+.cta .pwnote,.cta p{color:#5c5868}
+.contact{--p:#faf8f4;--c:#faf8f4;--n:#faf8f4}
+footer{background:#faf8f4!important}
+.think h2 .sf{color:#6f8f80}
+.offc h2 .sf{color:#a08766}
+#work h2 .sf{color:#8a80b8}
+.contact h2 .sf,.contact h2 i.sf{color:#8a80b8}
+.lead2{background:#ffffffc0!important}
+.hc{background:#fffdf9!important}
+nav,nav.dark2{background:rgba(248,245,240,.8)!important;border-bottom-color:#00000010!important;--ink:#1a1815;--mute:#6f695f;color:var(--ink)}
+nav .logo{color:var(--ink)}nav .logo i{background:var(--ink)}
+nav .links a{color:var(--mute)}nav .links a:hover{color:var(--ink);background:#0000000a}
+nav .btn{color:var(--ink);border-color:#00000024;background:transparent}
+nav .btn.on{background:var(--ink);color:#f8f5f0}
+#bar{background:#b6aee0}
+body:after{opacity:.035}
+
+.watch{display:inline-flex;align-items:center;gap:7px;margin-left:2px;font:500 13px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid #00000020;border-radius:99px;padding:4px 12px 4px 6px;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.watch:hover{transform:translateY(-1px);border-color:var(--ink);box-shadow:0 6px 16px -8px #00000040}
+.watch .pl{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:8px;padding-left:1px}
+#adbox{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:20px;background:rgba(20,18,16,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:adin .3s ease}
+#adbox[hidden]{display:none}
+@keyframes adin{from{opacity:0}}
+.adin{position:relative;width:min(820px,100%)}
+.adv{aspect-ratio:4/3;max-height:75vh;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 40px 80px -30px #000}
+.adv iframe{width:100%;height:100%;border:0;display:block}
+.adin p{color:#f2eee7;text-align:center;font-size:14px;margin:14px 0 0}
+.adx{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#f8f5f0;color:#1a1815;font-size:24px;line-height:1;cursor:pointer;z-index:2}
 </style>
 </head>
 <body>
+<div id="adbox" role="dialog" aria-modal="true" aria-label="Nokia Lumia 520 commercial" hidden><div class="adin"><button type="button" class="adx" aria-label="Close">×</button><div class="adv"></div><p>Nokia Lumia 520 “speed test” commercial, 2013. Yes, that’s me.</p></div></div>
 <div id="snooze" role="dialog" aria-modal="true" aria-label="Nap mode" tabindex="-1"><div class="sz"><span class="moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><h4>Shh. Nap in progress.</h4><p>Tap anywhere to wake up.</p></div></div>
 
 <div id="bar"></div>
@@ -771,7 +822,7 @@ nav.dark2{background:rgba(30,42,51,.7)!important}
       <li class="ti sm" tabindex="0"><span class="yr2">2015</span><p>Amazon Business: internal tools for customer service<span class="aside" aria-hidden="true">Unglamorous tools, real impact.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2015</span><p>Co-founded a Do Not Disturb app, before phones had one<span class="aside" aria-hidden="true">Shh.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2014</span><p>Co-founded a dating app<span class="aside" aria-hidden="true">Swiped right on startups.</span></p></li>
-      <li class="ti sm" tabindex="0"><span class="yr2">2012</span><p>Actor in Bollywood<span class="aside" aria-hidden="true">Yes, really. Ask me about it.</span></p></li>
+      <li class="ti sm" tabindex="0"><span class="yr2">2012</span><p>Actor in Bollywood and ads<button type="button" class="watch" id="watchAd"><span class="pl" aria-hidden="true">▶</span>Watch my Nokia ad</button><span class="aside" aria-hidden="true">Yes, really.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2011</span><p>Analyst at Vinyaasa Architecture<span class="aside" aria-hidden="true">Where I learned to care about space.</span></p></li>
     </ol>
     <div class="rv also">
@@ -961,8 +1012,8 @@ function layout(){
   const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);
   cv.width=W*dpr;cv.height=H*dpr;
   const phone=W<640;
-  const R=phone?Math.min(W*.36,200):Math.min(H*.34,W*.22);
-  geo={R,phone,x:phone?W/2-R*.32:W-R*1.36-Math.max(24,W*.03),y:phone?R+100:H*.45};
+  const R=phone?Math.min(W*.36,200):Math.min(H*.3,W*.18);
+  geo={R,phone,x:phone?W/2-R*.32:W-R*1.36-Math.max(24,W*.03),y:phone?R+100:H*.42};
   table=[];for(let a=-.8;a<=.7;a+=.002){const [tx,ty]=tipAt(a);table.push([a,Math.hypot(tx-geo.x,ty-geo.y)])}
   REST=armFor(1.13);if(!playing&&mode!=='arm')arm=REST;
   const ui=document.getElementById('deckui');if(ui){const uw=ui.offsetWidth,uh=ui.offsetHeight,top=geo.y+R+(phone?18:26);let left=geo.x-uw/2;left=Math.max(16,Math.min(W-uw-16,left));ui.style.left=left+'px';ui.style.top=top+'px';
@@ -983,9 +1034,9 @@ function draw(t){
   let pulse=0;
   if(playing&&ac){const now=ac.currentTime;beatTimes=beatTimes.filter(b=>b>now-.5);for(const b of beatTimes){const d=now-b;if(d>=0&&d<.25)pulse=Math.max(pulse,1-d/.25)}}
   flash*=.92;
-  const gl=cx.createRadialGradient(x,y,R*.6,x,y,R*1.6);gl.addColorStop(0,`rgba(255,255,255,${.05+pulse*.05+flash*.14})`);gl.addColorStop(1,'rgba(255,255,255,0)');
+  const gl=cx.createRadialGradient(x,y,R*.6,x,y,R*1.6);gl.addColorStop(0,`rgba(140,120,200,${.10+pulse*.06+flash*.12})`);gl.addColorStop(1,'rgba(140,120,200,0)');
   cx.fillStyle=gl;cx.fillRect(0,0,W,H);
-  cx.fillStyle='#1c1a22';cx.beginPath();cx.arc(x,y,R*1.04,0,7);cx.fill();
+  cx.fillStyle='rgba(20,18,28,.08)';cx.beginPath();cx.arc(x,y+R*.04,R*1.06,0,7);cx.fill();cx.fillStyle='#1c1a22';cx.beginPath();cx.arc(x,y,R*1.03,0,7);cx.fill();
   cx.save();cx.translate(x,y);
   cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=40;cx.shadowOffsetY=20;
   cx.rotate(rot);cx.drawImage(grooves,-R,-R,R*2,R*2);cx.shadowColor='transparent';
@@ -1008,24 +1059,24 @@ function draw(t){
   if(src==='beat'){
   // pitch fader
   const f=fader(),ky=pitchY(),fh=mode==='fader'||overFader;
-  cx.strokeStyle='rgba(255,255,255,.12)';cx.lineWidth=4;cx.lineCap='round';cx.beginPath();cx.moveTo(f.x,f.y0);cx.lineTo(f.x,f.y1);cx.stroke();
-  const zy=f.y0+(f.y1-f.y0)*(1-(1-.8)/.45);cx.strokeStyle='rgba(255,255,255,.3)';cx.lineWidth=1;cx.beginPath();cx.moveTo(f.x-9,zy);cx.lineTo(f.x+9,zy);cx.stroke();
-  cx.fillStyle=fh?'#ffffff':'#cfc9d4';cx.beginPath();cx.roundRect(f.x-11,ky-6,22,12,4);cx.fill();
-  cx.fillStyle='#111113';cx.fillRect(f.x-8,ky-1,16,2);
-  cx.font="600 11px Inter, sans-serif";cx.textAlign='center';cx.fillStyle='rgba(244,241,236,.6)';
-  cx.fillText('PITCH',f.x,f.y1+18);cx.fillStyle=fh?'#f4f1ec':'rgba(244,241,236,.6)';cx.fillText(`${Math.round(BASE*pitch)} BPM`,f.x,f.y1+34);
+  cx.strokeStyle='rgba(26,24,21,.12)';cx.lineWidth=4;cx.lineCap='round';cx.beginPath();cx.moveTo(f.x,f.y0);cx.lineTo(f.x,f.y1);cx.stroke();
+  const zy=f.y0+(f.y1-f.y0)*(1-(1-.8)/.45);cx.strokeStyle='rgba(26,24,21,.3)';cx.lineWidth=1;cx.beginPath();cx.moveTo(f.x-9,zy);cx.lineTo(f.x+9,zy);cx.stroke();
+  cx.fillStyle=fh?'#1a1815':'#3a3732';cx.beginPath();cx.roundRect(f.x-11,ky-6,22,12,4);cx.fill();
+  cx.fillStyle='#f6f2ec';cx.fillRect(f.x-8,ky-1,16,2);
+  cx.font="600 11px Inter, sans-serif";cx.textAlign='center';cx.fillStyle='rgba(26,24,21,.55)';
+  cx.fillText('PITCH',f.x,f.y1+18);cx.fillStyle=fh?'#1a1815':'rgba(26,24,21,.55)';cx.fillText(`${Math.round(BASE*pitch)} BPM`,f.x,f.y1+34);
   }
   // tonearm
   if(mode!=='arm'){const want=playing?armFor(.8):REST;arm+=(want-arm)*.07}
   const pxv=x+R*1.08,pyv=y-R*.92;
   cx.save();cx.translate(pxv,pyv);
-  cx.fillStyle='#24212b';cx.beginPath();cx.arc(0,0,R*.11,0,7);cx.fill();
-  cx.fillStyle='#3a3644';cx.beginPath();cx.arc(0,0,R*.06,0,7);cx.fill();
+  cx.fillStyle='#e4dfe8';cx.beginPath();cx.arc(0,0,R*.11,0,7);cx.fill();
+  cx.fillStyle='#8f8a96';cx.beginPath();cx.arc(0,0,R*.06,0,7);cx.fill();
   cx.rotate(arm);
-  cx.strokeStyle=mode==='arm'||overArm?'#ffffff':'#cfc9d4';cx.lineWidth=Math.max(3,R*.022);cx.lineCap='round';
+  cx.strokeStyle=mode==='arm'||overArm?'#1a1815':'#8f8a96';cx.lineWidth=Math.max(3,R*.022);cx.lineCap='round';
   cx.beginPath();cx.moveTo(0,0);cx.lineTo(-R*.08,R*.95);cx.lineTo(-R*.26,R*1.18);cx.stroke();
   cx.fillStyle='#e6e6e8';cx.save();cx.translate(-R*.26,R*1.18);cx.rotate(.7);cx.fillRect(-R*.05,-R*.03,R*.1,R*.12);cx.restore();
-  cx.fillStyle='#3a3644';cx.fillRect(-R*.05,-R*.2,R*.1,R*.12);
+  cx.fillStyle='#8f8a96';cx.fillRect(-R*.05,-R*.2,R*.1,R*.12);
   cx.restore();
   // toast, else a rotating tip
   cx.textAlign='center';
@@ -1201,6 +1252,13 @@ requestAnimationFrame(loop);
   const f=()=>{const y=nav.offsetHeight/2;const hb=hero.getBoundingClientRect(),cb=cta.getBoundingClientRect();const overHero=hb.bottom>y,overCta=cb.top<y&&cb.bottom>y;
     nav.classList.toggle('light',!overHero&&!overCta);nav.classList.toggle('dark2',overCta)};
   addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+
+/* ---------- the Nokia ad ---------- */
+(()=>{const box=$('#adbox'),v=box.querySelector('.adv'),btn=$('#watchAd');let was=false;
+  const open=e=>{e.stopPropagation();was=playing;if(playing)setPlay(false);v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/6DZj_ywsgUU?autoplay=1&rel=0&modestbranding=1" title="Nokia Lumia 520 speed test commercial" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';box.hidden=false;box.querySelector('.adx').focus()};
+  const close=()=>{box.hidden=true;v.innerHTML='';btn.focus();if(was)setPlay(true)};
+  btn.addEventListener('click',open);box.addEventListener('click',e=>{if(e.target===box||e.target.classList.contains('adx'))close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});})();
 /* ---------- count ups ---------- */
 {
  const io=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;io.unobserve(en.target);if(RM)continue;const el=en.target,to=+el.dataset.to,dp=+(el.dataset.dp||0),t0=performance.now();
