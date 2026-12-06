@@ -438,7 +438,7 @@ footer{background:#000;border-top:1px solid #ffffff12}
 .hi5 .hand5{display:inline-block;transform-origin:70% 80%}
 .hi5.go .hand5{animation:slap .45s ease}
 @keyframes slap{30%{transform:rotate(-25deg) scale(1.3)}60%{transform:rotate(10deg) scale(.95)}}
-.burst{position:fixed;pointer-events:none;z-index:90;font-size:20px;animation:burst .8s ease-out forwards}
+.burst{position:fixed;pointer-events:none;z-index:90;font-size:18px;color:#c08a5c;animation:burst .8s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){.st2 .sub>span,.proj>div:last-child,.ti.sm .aside,.mag:hover .lk,.wavy i span,.hi5.go .hand5,.burst{animation:none!important;transition:none!important;transform:none!important}}
 
@@ -758,7 +758,7 @@ body:after{opacity:.035}
 .adin p{color:#f2eee7;text-align:center;font-size:14px;margin:14px 0 0}
 .adx{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#f8f5f0;color:#1a1815;font-size:24px;line-height:1;cursor:pointer;z-index:2}
 
-/* ================= SKY: sunset → dusk → night → dawn → day ================= */
+/* ================= SKY: sunset →︎ dusk →︎ night →︎ dawn →︎ day ================= */
 .hero{background:radial-gradient(55% 55% at 72% 40%,#ffffff55,transparent 70%),linear-gradient(180deg,#f8e6d8 0%,#f4d3cb 45%,#e6c0cf 75%,#c9b6dc 100%)!important}
 .hero h1 i{color:#9d86c9}
 .stats{--edge:0%;background:linear-gradient(180deg,#c9b6dc 0%,#8f8cc0 55%,#5e6699 100%)!important;--ink:#fbf8ff;--mute:#e7e3f6;color:var(--ink)}
@@ -772,6 +772,7 @@ body:after{opacity:.035}
 .cta:before{background:radial-gradient(9% 18% at 80% 72%,#fffcf4,#fffcf400 70%)!important}
 .contact{background:linear-gradient(180deg,#fbe2c4 0,#fcecd9 30%,#f7f3ec 60%,#e9f1f6 100%)!important}
 footer{background:#e9f1f6!important}
+footer .credit{opacity:.7;font-size:12px}
 /* night palette for work + think */
 #work,.think{--ink:#f3f0ea;--mute:#a7b1c8;color:var(--ink)}
 #work h2 .sf,.think h2 .sf{color:#c3b6ec!important}
@@ -824,6 +825,8 @@ nav.night .links a{color:var(--mute)}nav.night .links a:hover{color:var(--ink);b
 nav.night .btn{color:var(--ink);border-color:#ffffff33}
 nav.night .btn.on{background:var(--ink);color:#0e1730}
 #bar{background:#c3b6ec}
+
+@media (max-width:640px){.deckui{width:calc(100% - 32px)}.deckui .pads{flex-wrap:nowrap;width:100%;gap:6px}.deckui .pads button{flex:1 1 0;justify-content:center;padding:10px 4px;font-size:13px;min-width:0}}
 </style>
 </head>
 <body>
@@ -835,7 +838,7 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
 <nav aria-label="Main">
   <a class="logo" href="#top">SS<i></i></a>
   <div class="links">
-    <a href="#work">Work</a><a href="#think">How I think</a><a href="resume/">Résumé</a><a href="#portfolio" data-lock>Full portfolio ↗</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="#think">How I think</a><a href="resume/">Résumé</a><a href="#portfolio" data-lock>Full portfolio ↗︎</a><a href="#contact">Contact</a>
   </div>
   <button class="btn play" id="play2" aria-pressed="false"><span class="eq"><b></b><b></b><b></b></span><span>Play</span></button>
 </nav>
@@ -847,7 +850,7 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
     <h1>Siddharth Soni<i>.</i></h1>
     <p class="sub">Lead UX for generative AI at Google Shopping. Before that, Intuit TurboTax and Amazon.</p>
     <div class="row">
-      <a class="btn hot" href="#portfolio" data-lock>Full portfolio ↗</a>
+      <a class="btn hot" href="#portfolio" data-lock>Full portfolio ↗︎</a>
       <button class="btn" id="play" aria-pressed="false"><span class="eq"><b></b><b></b><b></b></span><span>Drop the needle</span></button>
     </div>
   </div>
@@ -856,7 +859,6 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
       <button type="button" data-fx="filter" title="Hold, or press F">Filter<kbd>F</kbd></button>
       <button type="button" data-fx="echo" title="Hold, or press E">Echo<kbd>E</kbd></button>
       <button type="button" data-fx="scratch" title="Tap, or press S">Scratch<kbd>S</kbd></button>
-      <button type="button" data-fx="rewind" title="Tap, or press R">Rewind<kbd>R</kbd></button>
       <button type="button" data-fx="drop" title="Tap, or press D">Drop<kbd>D</kbd></button>
       <button type="button" data-fx="brake" title="Tap, or press B">Brake<kbd>B</kbd></button>
     </div>
@@ -872,31 +874,31 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
 
 <section class="band" id="work">
   <div class="wrap">
-    <div class="rv phead"><div><p class="lbl"><span class="no">01</span>Work and the path here</p><h2>From film sets to <em class="sf">frontier AI.</em></h2></div><a class="btn" href="#portfolio" data-lock>Full portfolio ↗</a></div>
+    <div class="rv phead"><div><p class="lbl"><span class="no">01</span>Work and the path here</p><h2>From film sets to <em class="sf">frontier AI.</em></h2></div><a class="btn" href="#portfolio" data-lock>Full portfolio ↗︎</a></div>
     <ol class="tline">
       <li class="ti big rv" id="genviewer"><span class="yr2">2026</span><div class="proj"><div class="pt"><p class="meta">UX lead · in progress</p><h3>Generative Viewers</h3><p class="one">Leading the first-ever generative viewers for Shopping, across every surface: AI Mode, Gemini, YouTube and more.</p><p class="num"><b>+18%</b><span>coverage</span></p></div><div><img class="media" src="media/gv.jpg" alt="Generated product viewers for a sneaker, a stroller, a jacket, an outfit and sofas" width="2000" height="1001" decoding="async"></div></div></li>
-      <li class="ti big rv" id="chirpy"><span class="yr2">2026</span><div class="proj"><div class="pt"><p class="meta">Side project, designed and built</p><h3>Chirpy</h3><p class="one">Voice-to-text for Googlers: speak into any app, and Gemini Flash turns it into clean, formatted text.</p><p class="num"><b>4×</b><span>faster prompting</span></p><p class="press"><a href="https://github.com/ssiddharthsoni-spec/chirpy" target="_blank" rel="noopener">GitHub ↗</a></p><div class="chat" id="chat"><p class="ck">From Googlers using it</p><div class="msgs">
+      <li class="ti big rv" id="chirpy"><span class="yr2">2026</span><div class="proj"><div class="pt"><p class="meta">Side project, designed and built</p><h3>Chirpy</h3><p class="one">Voice-to-text for Googlers: speak into any app, and Gemini Flash turns it into clean, formatted text.</p><p class="num"><b>4×</b><span>faster prompting</span></p><p class="press"><a href="https://github.com/ssiddharthsoni-spec/chirpy" target="_blank" rel="noopener">GitHub ↗︎</a></p><div class="chat" id="chat"><p class="ck">From Googlers using it</p><div class="msgs">
 <div class="msg"><b class="av" aria-hidden="true">G</b><p>Yay, it’s working. I just dictated this message! Thanks so much for building this!</p></div>
 <div class="msg"><b class="av" aria-hidden="true">G</b><p>As a refugee of superwhisper (blocked), Chirp is as good as that, which saves me tons of time typing.</p></div>
 <div class="msg"><b class="av" aria-hidden="true">G</b><p>having a good dictation app has been my #1 feature request the past 6 months</p></div>
 <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div></div></div></div><div><video class="media dark" src="media/chirpy.mp4" poster="media/chirpy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dictating a prompt with Chirpy: spoken words turn into a formatted, numbered request"></video><img class="media still dark" src="media/chirpy-poster.jpg" alt="Chirpy"></div></div></li>
-      <li class="ti big rv" id="tryon"><span class="yr2">2025</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Try on You</h3><p class="one">Shoppers see clothes on a photo of themselves. Taken from engineering demo to the Google I/O stage in four months.</p><p class="num"><b>I/O 2025</b><span>launch</span></p><p class="press"><a href="https://www.youtube.com/watch?v=o8NiE3XMPrM" target="_blank" rel="noopener">Google I/O ’25 keynote ↗</a><a href="https://blog.google/products/shopping/google-shopping-ai-mode-virtual-try-on-update/" target="_blank" rel="noopener">Google blog ↗</a><a href="https://techcrunch.com/2025/05/20/google-adds-ai-powered-shopping-features-for-discovery-and-easy-check-out" target="_blank" rel="noopener">TechCrunch ↗</a><a href="https://www.youtube.com/watch?v=XVgoPFHLTfs&amp;t=19s" target="_blank" rel="noopener">Google ad ↗</a></p><figure class="onstage"><img src="media/stage.jpg" alt="Siddharth on stage presenting Try on You at Poshfest" loading="lazy" width="881" height="613"><figcaption>On stage at Poshfest, San Jose, 2025</figcaption></figure></div><div><video class="media" src="media/toy.mp4" poster="media/toy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Try on You: a model wearing different garments, and the try-on button on a product page"></video><img class="media still" src="media/toy-poster.jpg" alt="Try on You"></div></div></li>
-      <li class="ti big rv" id="spins"><span class="yr2">2024</span><div class="proj"><div class="pt"><p class="meta">UX lead, acting PM</p><h3>3D, 360 and generative video</h3><p class="one">Spins, generated videos and 3D models, so shoppers can see a product from every side before they buy.</p><p class="num"><b>1.1B+</b><span>impressions</span></p><p class="press"><a href="https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/" target="_blank" rel="noopener">Google Research ↗</a><a href="https://blog.google/products/shopping/google-generative-ai-marketing-features-may-2024/" target="_blank" rel="noopener">Google Marketing Live ’24 ↗</a></p></div><div><video class="media" src="media/spin.mp4" poster="media/spin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Product photos turned into a 360 spin, a generated video and a 3D model in a room"></video><img class="media still" src="media/spin-poster.jpg" alt="3D, 360 and generative video"></div></div></li>
-      <li class="ti big rv" id="magi"><span class="yr2">2023</span><div class="proj"><div class="pt"><p class="meta">UX lead, apparel</p><h3>Magi</h3><p class="one">Google Shopping’s first LLM experience. I led UX for apparel, one of three launch verticals for the generative Search work that became AI Overviews.</p><p class="num"><b>1 of 3</b><span>launch verticals</span></p><p class="press"><a href="https://blog.google/products/search/generative-ai-search/" target="_blank" rel="noopener">Search Labs launch ↗</a><a href="https://blog.google/products/shopping/google-search-generative-ai-holiday-gifts/" target="_blank" rel="noopener">Apparel in SGE ↗</a></p></div><div><video class="media" src="media/magi.mp4" poster="media/magi-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Google search for a commuter bike turning into generative shopping results, then a follow-up for e-bikes in red"></video><img class="media still" src="media/magi-poster.jpg" alt="Magi generative shopping results"></div></div></li>
-      <li class="ti big rv" id="trust"><span class="yr2">2020</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Merchant trust and local shopping</h3><p class="one">“In stock” and curbside signals during COVID-19, and trust signals that help people buy from stores they don’t know.</p><p class="num"><b>+50%</b><span>merchant viewer users</span></p><p class="press"><a href="https://youtu.be/ItLfgdDN5oE?t=924" target="_blank" rel="noopener">Alphabet Q4 ’21 earnings call ↗</a><a href="https://blog.google/products/shopping/shop-safely-and-easily-stores-your-community/" target="_blank" rel="noopener">Local shopping ↗</a><a href="https://blog.google/products/shopping/shoptalk-2022/" target="_blank" rel="noopener">Trusted Store badge ↗</a></p></div><div><img class="media" src="media/trust.jpg" alt="The merchant page from 2020 to the 18-month vision" width="2048" height="1056" loading="lazy" decoding="async"></div></div></li>
+      <li class="ti big rv" id="tryon"><span class="yr2">2025</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Try on You</h3><p class="one">Shoppers see clothes on a photo of themselves. Taken from engineering demo to the Google I/O stage in four months.</p><p class="num"><b>I/O 2025</b><span>launch</span></p><p class="press"><a href="https://www.youtube.com/watch?v=o8NiE3XMPrM" target="_blank" rel="noopener">Google I/O ’25 keynote ↗︎</a><a href="https://blog.google/products/shopping/google-shopping-ai-mode-virtual-try-on-update/" target="_blank" rel="noopener">Google blog ↗︎</a><a href="https://techcrunch.com/2025/05/20/google-adds-ai-powered-shopping-features-for-discovery-and-easy-check-out" target="_blank" rel="noopener">TechCrunch ↗︎</a><a href="https://www.youtube.com/watch?v=XVgoPFHLTfs&amp;t=19s" target="_blank" rel="noopener">Google ad ↗︎</a></p><figure class="onstage"><img src="media/stage.jpg" alt="Siddharth on stage presenting Try on You at Poshfest" loading="lazy" width="881" height="613"><figcaption>On stage at Poshfest, San Jose, 2025</figcaption></figure></div><div><video class="media" src="media/toy.mp4" poster="media/toy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Try on You: a model wearing different garments, and the try-on button on a product page"></video><img class="media still" src="media/toy-poster.jpg" alt="Try on You"></div></div></li>
+      <li class="ti big rv" id="spins"><span class="yr2">2024</span><div class="proj"><div class="pt"><p class="meta">UX lead, acting PM</p><h3>3D, 360 and generative video</h3><p class="one">Spins, generated videos and 3D models, so shoppers can see a product from every side before they buy.</p><p class="num"><b>1.1B+</b><span>impressions</span></p><p class="press"><a href="https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/" target="_blank" rel="noopener">Google Research ↗︎</a><a href="https://blog.google/products/shopping/google-generative-ai-marketing-features-may-2024/" target="_blank" rel="noopener">Google Marketing Live ’24 ↗︎</a></p></div><div><video class="media" src="media/spin.mp4" poster="media/spin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Product photos turned into a 360 spin, a generated video and a 3D model in a room"></video><img class="media still" src="media/spin-poster.jpg" alt="3D, 360 and generative video"></div></div></li>
+      <li class="ti big rv" id="magi"><span class="yr2">2023</span><div class="proj"><div class="pt"><p class="meta">UX lead, apparel</p><h3>Magi</h3><p class="one">Google Shopping’s first LLM experience. I led UX for apparel, one of three launch verticals for the generative Search work that became AI Overviews.</p><p class="num"><b>1 of 3</b><span>launch verticals</span></p><p class="press"><a href="https://blog.google/products/search/generative-ai-search/" target="_blank" rel="noopener">Search Labs launch ↗︎</a><a href="https://blog.google/products/shopping/google-search-generative-ai-holiday-gifts/" target="_blank" rel="noopener">Apparel in SGE ↗︎</a></p></div><div><video class="media" src="media/magi.mp4" poster="media/magi-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Google search for a commuter bike turning into generative shopping results, then a follow-up for e-bikes in red"></video><img class="media still" src="media/magi-poster.jpg" alt="Magi generative shopping results"></div></div></li>
+      <li class="ti big rv" id="trust"><span class="yr2">2020</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Merchant trust and local shopping</h3><p class="one">“In stock” and curbside signals during COVID-19, and trust signals that help people buy from stores they don’t know.</p><p class="num"><b>+50%</b><span>merchant viewer users</span></p><p class="press"><a href="https://youtu.be/ItLfgdDN5oE?t=924" target="_blank" rel="noopener">Alphabet Q4 ’21 earnings call ↗︎</a><a href="https://blog.google/products/shopping/shop-safely-and-easily-stores-your-community/" target="_blank" rel="noopener">Local shopping ↗︎</a><a href="https://blog.google/products/shopping/shoptalk-2022/" target="_blank" rel="noopener">Trusted Store badge ↗︎</a></p></div><div><img class="media" src="media/trust.jpg" alt="The merchant page from 2020 to the 18-month vision" width="2048" height="1056" loading="lazy" decoding="async"></div></div></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2019</span><p>Joined Google: shopping for the Next Billion Users in India, Brazil, Indonesia and Mexico<span class="aside" aria-hidden="true">Big world, small screens.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2016</span><p>Intuit TurboTax: the first AI assistant, and the launch of TurboTax Live<span class="aside" aria-hidden="true">Made taxes a little less scary.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2015</span><p>Amazon Business: internal tools for customer service<span class="aside" aria-hidden="true">Unglamorous tools, real impact.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2015</span><p>Co-founded a Do Not Disturb app, before phones had one<span class="aside" aria-hidden="true">Shh.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2014</span><p>Co-founded a dating app<span class="aside" aria-hidden="true">Swiped right on startups.</span></p></li>
-      <li class="ti sm" tabindex="0"><span class="yr2">2012</span><p>Actor in Bollywood and ads<button type="button" class="watch" id="watchAd"><span class="pl" aria-hidden="true">▶</span>Watch my Nokia ad</button><span class="aside" aria-hidden="true">Yes, really.</span></p></li>
+      <li class="ti sm" tabindex="0"><span class="yr2">2012</span><p>Actor in Bollywood and ads<button type="button" class="watch" id="watchAd"><span class="pl" aria-hidden="true">▶︎</span>Watch my Nokia ad</button><span class="aside" aria-hidden="true">Yes, really.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2011</span><p>Analyst at Vinyaasa Architecture<span class="aside" aria-hidden="true">Where I learned to care about space.</span></p></li>
     </ol>
     <div class="rv also">
       <p class="lbl">Also building</p>
       <div class="arow">
         <div><h3>Genebody</h3><p>My family’s natural body-care brand in India, which I help build on the side. Its first product took four years and 323+ formulas to get right.</p></div>
-        <a class="btn" href="https://www.genebodycare.in" target="_blank" rel="noopener">genebodycare.in ↗</a>
+        <a class="btn" href="https://www.genebodycare.in" target="_blank" rel="noopener">genebodycare.in ↗︎</a>
       </div>
     </div>
   </div>
@@ -952,7 +954,7 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
         <span class="ic" aria-hidden="true"><svg class="i-phones" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="h"><path d="M6 20v-4a10 10 0 0 1 20 0v4"/><rect x="4" y="18" width="6" height="9" rx="2"/><rect x="22" y="18" width="6" height="9" rx="2"/></g><g class="nt"><path d="M14 8v-5l4-1v5"/><circle cx="13" cy="8" r="1.4" fill="currentColor"/><circle cx="17" cy="7" r="1.4" fill="currentColor"/></g></svg></span>
         <h3>Making music</h3>
         <p>I make house music as Sidmix. Hence the record at the top of this page.</p>
-        <span class="act"><span class="tap">Listen on Spotify ↗</span></span>
+        <span class="act"><span class="tap">Listen on Spotify ↗︎</span></span>
       </a>
       <button type="button" class="hc" id="hPok">
         <span class="ic" aria-hidden="true"><svg class="i-cards" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-12 11 16)"><rect class="c1" x="5" y="8" width="12" height="17" rx="2"/></g><g transform="rotate(10 20 15)"><g class="c2"><rect x="14" y="6" width="12" height="17" rx="2" fill="var(--cardbg,#fffaf3)"/><path d="M20 11c-1.5 2-3 3-3 4.6a1.6 1.6 0 0 0 3 .7 1.6 1.6 0 0 0 3-.7c0-1.6-1.5-2.6-3-4.6z" fill="currentColor" stroke="none"/></g></g></svg></span>
@@ -967,7 +969,7 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
   <div class="wrap ctaw">
     <h2>The details live in the <em class="sf">full portfolio.</em></h2>
     <p>Process, decisions and outcomes for every project, slide by slide.</p>
-    <a class="btn hot mag" href="#portfolio" data-lock><span class="lk" aria-hidden="true">🔒</span> Open the full portfolio ↗</a>
+    <a class="btn hot mag" href="#portfolio" data-lock><span class="lk" aria-hidden="true"><svg class="lk" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span> Open the full portfolio ↗︎</a>
     <p class="pwnote">It’s password protected because some of the work is confidential. Ask me for the password.</p>
   </div>
 </section>
@@ -978,14 +980,14 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
     <h2 class="wavy">Let's build what gives <i class="sf">back.</i></h2>
     <p style="max-width:34em;margin-top:22px;color:#d3cdd8">I'm interested in teams building AI that earns people's trust. If that's you, I'd love to talk.</p>
     <div class="row">
-      <a class="btn hot" href="https://www.linkedin.com/in/designtoinfluence/" target="_blank" rel="noopener">LinkedIn →</a>
-      <a class="btn" href="https://open.spotify.com/artist/2wVExA0S3l1d42jnnXAsY0" target="_blank" rel="noopener">My music on Spotify →</a>
-      <a class="btn" href="resume/">Résumé →</a>
-      <button type="button" class="btn hi5" id="hi5"><span class="hand5" aria-hidden="true">✋</span><span id="hi5t">High five</span></button>
+      <a class="btn hot" href="https://www.linkedin.com/in/designtoinfluence/" target="_blank" rel="noopener">LinkedIn →︎</a>
+      <a class="btn" href="https://open.spotify.com/artist/2wVExA0S3l1d42jnnXAsY0" target="_blank" rel="noopener">My music on Spotify →︎</a>
+      <a class="btn" href="resume/">Résumé →︎</a>
+      <button type="button" class="btn hi5" id="hi5"><span class="hand5" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V4.5a1.2 1.2 0 0 1 2.4 0V9m0-5.5V3a1.2 1.2 0 0 1 2.4 0v6m0-5a1.2 1.2 0 0 1 2.4 0v6.5m0-3.5a1.2 1.2 0 0 1 2.4 0V12a6 6 0 0 1-6 6h-.4a5.6 5.6 0 0 1-4.3-2L3 12.3a1.3 1.3 0 0 1 2-1.6l2 1.8"/></svg></span><span id="hi5t">High five</span></button>
     </div>
   </div>
 </section>
-<footer><span>© 2026 Siddharth Soni · New York</span><span>Press space to play</span></footer>
+<footer><span>© 2026 Siddharth Soni · New York</span><span class="credit">Piano: Salamander Grand by Alexander Holm, CC BY 3.0</span><span>Press space to play</span></footer>
 
 <script>
 {
@@ -997,9 +999,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const VOL=.3; // overall level for the beat and effects
 let ac=null,playing=false,nextT=0,step=0,timer=null,beatTimes=[],pitch=1;
 // one boom-bap beat: swung drums, warm keys, a bassline and a little vinyl dust
-const STY={hiphop:{n:'Hip-hop',bpm:88,lp:9000}};
+const STY={hiphop:{n:'Lo-fi',bpm:80,lp:9000}};
 const style='hiphop';let BASE=STY.hiphop.bpm;
 let nb,master,bus,scrG=null,scrF=null,echoIn=null,fxFilter=false,dropEnd=-1,braking=false;
+let unlocked=false;
+function unlockIOS(){if(unlocked)return;unlocked=true;try{const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');a.setAttribute('playsinline','');a.loop=true;a.volume=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}
+  try{if('audioSession' in navigator)navigator.audioSession.type='playback'}catch(_){}}
+['touchend','pointerdown','click','keydown'].forEach(ev=>addEventListener(ev,()=>{unlockIOS();if(ac&&ac.state!=='running')ac.resume()},{capture:true,passive:true}));
 function initAudio(){
   if(ac)return;
   ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -1008,9 +1014,19 @@ function initAudio(){
   const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nb=b;
   const s=ac.createBufferSource();s.buffer=nb;s.loop=true;scrF=ac.createBiquadFilter();scrF.type='bandpass';scrF.Q.value=6;scrG=ac.createGain();scrG.gain.value=0;
   s.connect(scrF).connect(scrG).connect(master);s.start();
+  loadPiano();
   echoIn=ac.createGain();echoIn.gain.value=0;const dl=ac.createDelay(1);dl.delayTime.value=60/BASE*.75;const fb=ac.createGain();fb.gain.value=.48;const ef=ac.createBiquadFilter();ef.type='bandpass';ef.frequency.value=1400;ef.Q.value=.6;
   bus.connect(echoIn);echoIn.connect(dl);dl.connect(ef).connect(fb).connect(dl);ef.connect(master);
 }
+// Salamander Grand Piano (Alexander Holm, CC BY 3.0), sampled every minor third
+const PNOTES={A2:45,C3:48,Ds3:51,Fs3:54,A3:57,C4:60,Ds4:63,Fs4:66,A4:69,C5:72,Ds5:75,Fs5:78,A5:81};
+let PIANO=null,pbus=null,ploading=false;
+function loadPiano(){if(ploading||!ac)return;ploading=true;pbus=ac.createBiquadFilter();pbus.type='lowpass';pbus.frequency.value=3400;pbus.Q.value=.3;const pg=ac.createGain();pg.gain.value=1.5;pbus.connect(pg).connect(bus);
+  Promise.all(Object.entries(PNOTES).map(([n,m])=>fetch('media/piano/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(buf=>[m,buf])))
+    .then(list=>{PIANO=list.sort((a,b)=>a[0]-b[0])}).catch(()=>{ploading=false})}
+function piano(t,midi,vel=.5,len=2.4){if(!PIANO)return false;midi+=12*Math.log2(pitch);let best=PIANO[0];for(const e of PIANO)if(Math.abs(e[0]-midi)<Math.abs(best[0]-midi))best=e;
+  const s=ac.createBufferSource();s.buffer=best[1];s.playbackRate.value=Math.pow(2,(midi-best[0])/12);s.detune.setValueAtTime(0,t);s.detune.linearRampToValueAtTime(-6,t+len*.5);s.detune.linearRampToValueAtTime(3,t+len);
+  const g=ac.createGain();g.gain.setValueAtTime(vel,t);g.gain.setTargetAtTime(0,t+len,.25);s.connect(g).connect(pbus);s.start(t);s.stop(t+len+1.5);return true}
 function noiseHit(t,type,freq,q,v,dec,dest=bus){const s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dec);s.connect(f).connect(g).connect(dest);s.start(t,Math.random()*.3);s.stop(t+dec+.02)}
 function kick(t,v=1){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(115*pitch,t);o.frequency.exponentialRampToValueAtTime(44*pitch,t+.16);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(1.1*v,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.5);o.connect(g).connect(bus);o.start(t);o.stop(t+.52);noiseHit(t,'highpass',2500,.7,.25*v,.012);beatTimes.push(t)}
 function snare(t,v=1){noiseHit(t,'bandpass',1900,.6,.55*v,.22);noiseHit(t,'highpass',6000,.5,.18*v,.09);const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(210,t);o.frequency.exponentialRampToValueAtTime(160,t+.08);g.gain.setValueAtTime(.32*v,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(bus);o.start(t);o.stop(t+.14)}
@@ -1019,22 +1035,23 @@ function clap(t,v=.35,hz=1500){noiseHit(t,'bandpass',hz,.8,v,.18)}
 // Dm9 · G13 · Cmaj9 · Am9, voiced like an electric piano
 const KEYS=[[146.8,174.6,220,261.6,329.6],[98,174.6,246.9,329.6,349.2],[130.8,164.8,196,246.9,293.7],[110,164.8,196,246.9,261.6]];
 const ROOT=[73.4,49,65.4,55];
+const VOICE=[[50,53,57,60,64],[43,53,59,64,69],[48,52,55,59,62],[45,52,55,59,60]];
+const MEL=[69,72,74,76,79,81];
 function keys(t,bar,v=1,len=1.7){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.setValueAtTime(2400,t);f.frequency.exponentialRampToValueAtTime(900,t+len);const g=ac.createGain();g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.075*v,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+len);
   const trem=ac.createOscillator(),tg=ac.createGain();trem.frequency.value=4.5;tg.gain.value=.025*v;trem.connect(tg).connect(g.gain);trem.start(t);trem.stop(t+len);
   f.connect(g).connect(bus);KEYS[bar%4].forEach((hz,i)=>{for(const [type,det,amp] of [['sine',0,1],['triangle',4,.35]]){const o=ac.createOscillator(),og=ac.createGain();o.type=type;o.frequency.value=hz*pitch;o.detune.value=det;og.gain.value=amp;o.connect(og).connect(f);o.start(t+i*.008);o.stop(t+len+.05)}})}
 function bass(t,bar,len=.45,mul=1){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;o.type='triangle';o.frequency.value=ROOT[bar%4]*mul*pitch;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.42,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(f).connect(g).connect(bus);o.start(t);o.stop(t+len+.03)}
 function crackle(t){noiseHit(t,'highpass',3500,.7,.035+Math.random()*.04,.01)}
-function sched(){while(nextT<ac.currentTime+.12){const s=step%16,bar=Math.floor(step/16),spb=60/(BASE*pitch)/4,t=nextT+(s%2?spb*.2:0);
-  const dropping=step<dropEnd;if(step===dropEnd){noiseHit(t,'highpass',5000,.5,.35,1.6);kick(t,1.2)}
-  if(!dropping&&(s===0||s===10||(s===7&&bar%2)))kick(t,s===7?.7:1);
-  if(!dropping&&(s===4||s===12))snare(t);
-  if(s===15&&bar%4===3)snare(t,.35);
-  if(s%2===0)hat(t,s%4?.07:.12);else if(Math.random()<.35)hat(t,.035);
-  if(s===14&&bar%2===1)hat(t,.09,true);
-  if(s===0)keys(t,bar);
-  if(s===11)keys(t,bar,.45,.6);
-  if(!dropping){if(s===0)bass(t,bar,.6);if(s===6)bass(t,bar,.25,2);if(s===10)bass(t,bar,.5)}
-  if(Math.random()<.4)crackle(t+Math.random()*spb);
+function sched(){while(nextT<ac.currentTime+.12){const s=step%16,bar=Math.floor(step/16),spb=60/(BASE*pitch)/4,t=nextT+(s%2?spb*.22:0);
+  const dropping=step<dropEnd;if(step===dropEnd){noiseHit(t,'highpass',5000,.5,.28,1.6);kick(t,1.1)}
+  if(!dropping&&(s===0||s===9||(s===11&&bar%2)))kick(t,s===0?.85:.6);
+  if(!dropping&&(s===4||s===12)){clap(t,.22,2600);noiseHit(t,'bandpass',1800,.7,.18,.12)}
+  if(s%2===0)noiseHit(t,'highpass',7000,.6,s%4?.035:.06,.05);
+  if(s===0){if(PIANO)VOICE[bar%4].forEach((m,i)=>piano(t+i*.025,m,.42-i*.03,spb*15));else keys(t,bar)}
+  if(s===10&&PIANO&&bar%2===1)VOICE[bar%4].slice(2).forEach((m,i)=>piano(t+i*.02,m,.22,spb*5));
+  if(PIANO&&(s===6||s===14)&&Math.random()<.45)piano(t,MEL[Math.random()*MEL.length|0],.2,spb*6);
+  if(!dropping){if(s===0)bass(t,bar,.9);if(s===10)bass(t,bar,.5)}
+  if(Math.random()<.5)crackle(t+Math.random()*spb);
   nextT+=spb;step++}}
 // party tricks
 function rewind(){
@@ -1235,7 +1252,7 @@ requestAnimationFrame(loop);
   document.querySelectorAll('.st2').forEach(d=>{
     const sub=d.querySelector(':scope>span');sub.classList.add('sub');
     sub.innerHTML=`<span class="a">${sub.innerHTML}</span><span class="qp">${d.dataset.q}</span>`;
-    const h=document.createElement('span');h.className='hint';h.textContent='↻';h.setAttribute('aria-hidden','true');d.querySelector('b').appendChild(h);
+    const h=document.createElement('span');h.className='hint';h.textContent='↻︎';h.setAttribute('aria-hidden','true');d.querySelector('b').appendChild(h);
     const t=()=>{const on=!d.classList.contains('on');d.classList.toggle('on',on);d.setAttribute('aria-pressed',on)};
     d.addEventListener('click',t);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
   });
@@ -1261,10 +1278,10 @@ requestAnimationFrame(loop);
   // contact: wavy word, high fives
   const w=$('.wavy i');if(w)w.innerHTML=[...w.textContent].map(c=>`<span>${c}</span>`).join('');
   const hi=$('#hi5'),hit=$('#hi5t');let hn=0;
-  const hiLines=['High five','Nice. 1 high five','2. We’re a team now.','3. Okay, let’s actually talk.','4. LinkedIn is right there →','5. My hand is getting tired.','6. Are you… stalling?','7. Okay, this is getting weird.','8. My manager has been cc’d.','9. I’m icing my hand now.','10. Fine. You win. Coffee?'];
+  const hiLines=['High five','Nice. 1 high five','2. We’re a team now.','3. Okay, let’s actually talk.','4. LinkedIn is right there →︎','5. My hand is getting tired.','6. Are you… stalling?','7. Okay, this is getting weird.','8. My manager has been cc’d.','9. I’m icing my hand now.','10. Fine. You win. Coffee?'];
   hi.addEventListener('click',e=>{hn++;hit.textContent=hn<hiLines.length?hiLines[hn]:[`${hn}. We need to talk about this.`,`${hn}. I’ve lost feeling in my fingers.`,`${hn}. This is a cry for help.`][hn%3];hi.classList.remove('go');void hi.offsetWidth;hi.classList.add('go');
     try{initAudio();ac.resume();const t=ac.currentTime,s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;const g=ac.createGain();g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+.14)}catch(_){}
-    if(RMq)return;const r=hi.getBoundingClientRect();for(let i=0;i<8;i++){const b=document.createElement('span');b.className='burst';b.textContent=['✨','👏','🙌'][i%3];b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top)+'px';const a=-Math.PI/2+(i-3.5)*.35;b.style.setProperty('--dx',Math.cos(a)*90+'px');b.style.setProperty('--dy',Math.sin(a)*90+'px');b.style.setProperty('--r',(i*40-140)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),850)}});
+    if(RMq)return;const r=hi.getBoundingClientRect();for(let i=0;i<8;i++){const b=document.createElement('span');b.className='burst';b.textContent=['✦','•','✧'][i%3];b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top)+'px';const a=-Math.PI/2+(i-3.5)*.35;b.style.setProperty('--dx',Math.cos(a)*90+'px');b.style.setProperty('--dy',Math.sin(a)*90+'px');b.style.setProperty('--r',(i*40-140)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),850)}});
 })();
 
 /* ---------- how I think ---------- */
@@ -1308,7 +1325,7 @@ requestAnimationFrame(loop);
       b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();b.classList.add('hit');fx[k](true)}});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')off()});}
     else b.addEventListener('click',()=>{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),180);fx[k]()});
   });
-  const keyMap={f:'filter',e:'echo',s:'scratch',r:'rewind',d:'drop',b:'brake'};
+  const keyMap={f:'filter',e:'echo',s:'scratch',d:'drop',b:'brake'};
   addEventListener('keydown',e=>{const k=keyMap[e.key];if(!k||e.repeat||e.metaKey||e.ctrlKey||e.altKey||e.target.closest('input,textarea'))return;if(document.body.classList.contains('napping'))return;if(scrollY>innerHeight*.8)return;
     const b=document.querySelector(`.pads [data-fx="${k}"]`);if(hold[k]){b.classList.add('hit');fx[k](true)}else{b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),180);fx[k]()}});
   addEventListener('keyup',e=>{const k=keyMap[e.key];if(!k||!hold[k])return;const b=document.querySelector(`.pads [data-fx="${k}"]`);if(b.classList.contains('hit')){b.classList.remove('hit');fx[k](false)}});
@@ -1350,7 +1367,7 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.
     <p>The case studies include confidential work. Enter the password to open them. Don’t have it? Ask me on LinkedIn.</p>
     <input id="pwi" type="password" placeholder="Password" aria-label="Password">
     <div class="err" id="pwe" aria-live="polite"></div>
-    <div class="row"><button type="button" class="x" id="pwx">Cancel</button><button type="submit" class="go">Open ↗</button></div>
+    <div class="row"><button type="button" class="x" id="pwx">Cancel</button><button type="submit" class="go">Open ↗︎</button></div>
   </form>
 </div>
 <script>
