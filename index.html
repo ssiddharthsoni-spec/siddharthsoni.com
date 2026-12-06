@@ -467,13 +467,14 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- audio ---------- */
+const VOL=.2; // overall level for the beat, scratch, horn and rewind (was .5)
 let ac=null,playing=false,nextT=0,step=0,timer=null,beatTimes=[],pitch=1;
 const BASE=120;
 let nb,master,bus,scrG=null,scrF=null;
 function initAudio(){
   if(ac)return;
   ac=new (window.AudioContext||window.webkitAudioContext)();
-  master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);
+  master=ac.createGain();master.gain.value=VOL;master.connect(ac.destination);
   bus=ac.createBiquadFilter();bus.type='lowpass';bus.frequency.value=20000;bus.connect(master);
   const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nb=b;
   const s=ac.createBufferSource();s.buffer=nb;s.loop=true;scrF=ac.createBiquadFilter();scrF.type='bandpass';scrF.Q.value=6;scrG=ac.createGain();scrG.gain.value=0;
@@ -505,8 +506,8 @@ const SONGS=['spotify:track:1zSwQHH5I7icCKVzVKMq9V']; // OK Fred, by Sidmix
 function nextSong(){if(!sp)return;songI=(songI+1)%SONGS.length;quiet=true;setTimeout(()=>quiet=false,1500);sp.loadUri(SONGS[songI]);spStarted=true;setTimeout(()=>{sp.play();if(!playing){playing=true;paint(true)}},400)}
 
 function beat(on){
-  if(on){try{initAudio();ac.resume();bus.frequency.cancelScheduledValues(ac.currentTime);bus.frequency.setValueAtTime(20000,ac.currentTime);master.gain.setTargetAtTime(.5,ac.currentTime,.02);nextT=ac.currentTime+.35;step=0;clearInterval(timer);timer=setInterval(sched,25)}catch(e){}}
-  else{clearInterval(timer);if(master&&ac){master.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{if(!(playing&&src==='beat')&&master)master.gain.value=.5},300)}}
+  if(on){try{initAudio();ac.resume();bus.frequency.cancelScheduledValues(ac.currentTime);bus.frequency.setValueAtTime(20000,ac.currentTime);master.gain.setTargetAtTime(VOL,ac.currentTime,.02);nextT=ac.currentTime+.35;step=0;clearInterval(timer);timer=setInterval(sched,25)}catch(e){}}
+  else{clearInterval(timer);if(master&&ac){master.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{if(!(playing&&src==='beat')&&master)master.gain.value=VOL},300)}}
 }
 function spotify(on){if(!sp)return;quiet=true;setTimeout(()=>quiet=false,800);if(on){spStarted?sp.resume():sp.play();spStarted=true}else sp.pause()}
 function paint(on){
