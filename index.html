@@ -987,7 +987,7 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
     </div>
   </div>
 </section>
-<footer><span>© 2026 Siddharth Soni · New York</span><span class="credit">Piano: Salamander Grand by Alexander Holm, CC BY 3.0</span><span>Press space to play</span></footer>
+<footer><span>© 2026 Siddharth Soni · New York</span><span class="credit">Music: “Lazy Saturday” by vandalorum, CC BY 4.0</span><span>Press space to play</span></footer>
 
 <script>
 {
@@ -1014,7 +1014,11 @@ function initAudio(){
   const b=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;nb=b;
   const s=ac.createBufferSource();s.buffer=nb;s.loop=true;scrF=ac.createBiquadFilter();scrF.type='bandpass';scrF.Q.value=6;scrG=ac.createGain();scrG.gain.value=0;
   s.connect(scrF).connect(scrG).connect(master);s.start();
-  loadPiano();
+  trkHP=ac.createBiquadFilter();trkHP.type='highpass';trkHP.frequency.value=20;trkGain=ac.createGain();trkGain.gain.value=1.5;trkHP.connect(bus);trkGain.connect(trkHP);
+  const verb=ac.createConvolver(),len=Math.floor(ac.sampleRate*2.6),ir=ac.createBuffer(2,len,ac.sampleRate),pre=Math.floor(ac.sampleRate*.018);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=pre;i<len;i++){const k=(i-pre)/(len-pre);d[i]=(Math.random()*2-1)*Math.pow(1-k,3.2)*(i<pre+ac.sampleRate*.08?1.25:1)}}
+  verb.buffer=ir;const vlp=ac.createBiquadFilter();vlp.type='lowpass';vlp.frequency.value=6500;const vhp=ac.createBiquadFilter();vhp.type='highpass';vhp.frequency.value=180;const wet=ac.createGain();wet.gain.value=.32;
+  trkGain.connect(vhp);vhp.connect(verb);verb.connect(vlp);vlp.connect(wet);wet.connect(trkHP);loadTrack();
   echoIn=ac.createGain();echoIn.gain.value=0;const dl=ac.createDelay(1);dl.delayTime.value=60/BASE*.75;const fb=ac.createGain();fb.gain.value=.48;const ef=ac.createBiquadFilter();ef.type='bandpass';ef.frequency.value=1400;ef.Q.value=.6;
   bus.connect(echoIn);echoIn.connect(dl);dl.connect(ef).connect(fb).connect(dl);ef.connect(master);
 }
@@ -1059,11 +1063,29 @@ function rewind(){
   bus.frequency.cancelScheduledValues(t);bus.frequency.setValueAtTime(20000,t);bus.frequency.exponentialRampToValueAtTime(300,t+.45);bus.frequency.exponentialRampToValueAtTime(STY[style].lp,t+.9);
   const s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(5000,t);f.frequency.exponentialRampToValueAtTime(200,t+.6);
   const g=ac.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+.72);
-  if(playing){clearInterval(timer);step=0;nextT=t+.75;timer=setInterval(sched,25)}
+  if(playing&&useTrack()&&TRK){trackStop(true);trkOff=0;setTimeout(()=>{if(playing)trackPlay()},700)}
+  else if(playing){clearInterval(timer);step=0;nextT=t+.75;timer=setInterval(sched,25)}
   toast('Pull up! Rewind ↺');
 }
 const src='beat';
+// ---- the record plays a real track: "Lazy Saturday" by vandalorum, CC BY 4.0 ----
+const TRACK_URL='media/lazy-saturday.mp3',TRACK_BPM=92;
+let TRK=null,trkSrc=null,trkStart=0,trkOff=0,trkHP=null,trkGain=null,trkFail=false,trkPending=false,trkLoading=false,pulseT=null;
+function loadTrack(){if(trkLoading||!ac)return;trkLoading=true;
+  fetch(TRACK_URL).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(buf=>{TRK=buf;if(trkPending&&playing){trkPending=false;trackPlay()}})
+    .catch(()=>{trkFail=true;if(trkPending&&playing){trkPending=false;synthBeat(true)}})}
+const useTrack=()=>!trkFail;
+function trackPlay(){if(!TRK){trkPending=true;return}trackStop(true);const t=ac.currentTime;
+  trkSrc=ac.createBufferSource();trkSrc.buffer=TRK;trkSrc.loop=true;trkSrc.playbackRate.value=pitch;trkSrc.connect(trkGain);trkSrc.start(t,trkOff%TRK.duration);trkStart=t;
+  clearInterval(pulseT);let nb2=t;pulseT=setInterval(()=>{const now=ac.currentTime;while(nb2<now+.2){beatTimes.push(nb2);nb2+=60/(TRACK_BPM*pitch)}},50)}
+function trackStop(keep){if(trkSrc){try{trkOff+=(ac.currentTime-trkStart)*trkSrc.playbackRate.value;trkSrc.stop()}catch(_){}trkSrc.disconnect();trkSrc=null}clearInterval(pulseT);if(!keep)trkPending=false}
 function beat(on){
+  if(useTrack()){
+    if(on){try{initAudio();ac.resume();master.gain.cancelScheduledValues(ac.currentTime);bus.frequency.cancelScheduledValues(ac.currentTime);bus.frequency.setValueAtTime(STY[style].lp,ac.currentTime);trkHP.frequency.cancelScheduledValues(ac.currentTime);trkHP.frequency.setValueAtTime(20,ac.currentTime);master.gain.setTargetAtTime(VOL,ac.currentTime,.02);trackPlay()}catch(e){}}
+    else{if(master&&ac){master.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{if(!playing){trackStop();master.gain.value=VOL}},250)}}
+    return}
+  synthBeat(on)}
+function synthBeat(on){
   if(on){try{initAudio();ac.resume();dropEnd=-1;master.gain.cancelScheduledValues(ac.currentTime);bus.frequency.cancelScheduledValues(ac.currentTime);bus.frequency.setValueAtTime(STY[style].lp,ac.currentTime);master.gain.setTargetAtTime(VOL,ac.currentTime,.02);nextT=ac.currentTime+.35;step=0;clearInterval(timer);timer=setInterval(sched,25)}catch(e){}}
   else{clearInterval(timer);if(master&&ac){master.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{if(!(playing&&src==='beat')&&master)master.gain.value=VOL},300)}}
 }
@@ -1148,7 +1170,7 @@ function draw(t){
   cx.fillStyle=fh?'#1a1815':'#3a3732';cx.beginPath();cx.roundRect(f.x-11,ky-6,22,12,4);cx.fill();
   cx.fillStyle='#f6f2ec';cx.fillRect(f.x-8,ky-1,16,2);
   cx.font="600 11px Inter, sans-serif";cx.textAlign='center';cx.fillStyle='rgba(26,24,21,.55)';
-  cx.fillText('PITCH',f.x,f.y1+18);cx.fillStyle=fh?'#1a1815':'rgba(26,24,21,.55)';cx.fillText(`${Math.round(BASE*pitch)} BPM`,f.x,f.y1+34);
+  cx.fillText('PITCH',f.x,f.y1+18);cx.fillStyle=fh?'#1a1815':'rgba(26,24,21,.55)';cx.fillText(`${Math.round((useTrack()?TRACK_BPM:BASE)*pitch)} BPM`,f.x,f.y1+34);
   }
   // tonearm
   if(mode!=='arm'){const want=playing?armFor(.8):REST;arm+=(want-arm)*.07}
@@ -1184,7 +1206,7 @@ function nearArm(X,Y){
 }
 const nearFader=(X,Y)=>{if(src!=='beat')return false;const f=fader();return Math.abs(X-f.x)<20&&Y>f.y0-12&&Y<f.y1+12};
 const onLabel=(X,Y)=>Math.hypot(X-geo.x,Y-geo.y)<geo.R*.33;
-function setPitchY(Y){const f=fader();let p=.8+.45*(1-(Y-f.y0)/(f.y1-f.y0));p=Math.max(.8,Math.min(1.25,p));if(Math.abs(p-1)<.025)p=1;pitch=p}
+function setPitchY(Y){const f=fader();let p=.8+.45*(1-(Y-f.y0)/(f.y1-f.y0));p=Math.max(.8,Math.min(1.25,p));if(Math.abs(p-1)<.025)p=1;pitch=p;if(trkSrc)trkSrc.playbackRate.setTargetAtTime(p,ac.currentTime,.05)}
 const wake=()=>{try{initAudio();ac.resume()}catch(_){}};
 cv.addEventListener('pointerdown',e=>{
   const [X,Y]=pt(e);downX=X;downY=Y;moved=0;back=0;touched=true;
@@ -1309,12 +1331,16 @@ requestAnimationFrame(loop);
     scratch:()=>{ensure();const t=ac.currentTime;const strokes=[[0,.09],[.12,.06],[.2,.06],[.34,.12],[.5,.05],[.58,.05],[.66,.14]];
       master.gain.setTargetAtTime(VOL*.35,t,.02);
       strokes.forEach(([d,l],k)=>{scrG.gain.setValueAtTime(0,t+d);scrG.gain.linearRampToValueAtTime(.6,t+d+.01);scrG.gain.linearRampToValueAtTime(0,t+d+l);scrF.frequency.setValueAtTime(k%2?3200:900,t+d);scrF.frequency.exponentialRampToValueAtTime(k%2?700:4200,t+d+l)});
+      if(trkSrc){const r=trkSrc.playbackRate;r.cancelScheduledValues(t);r.setValueAtTime(pitch,t);[[.0,.35],[.1,1.7],[.2,.4],[.34,1.5],[.5,.3],[.6,1.6],[.72,pitch]].forEach(([d,v])=>r.linearRampToValueAtTime(v*(d<.7?pitch:1),t+d+.06));master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(VOL,t)}
       master.gain.setTargetAtTime(VOL,t+.85,.05);spd=-.3;setTimeout(()=>spd=.4,350)},
     rewind:()=>{ensure();rewind();flash=1;spd=-.6},
-    drop:()=>{ensure();if(step<dropEnd)return;const spb=60/(BASE*pitch)/4,bars=16-(step%16)+16;dropEnd=step+bars;const t=ac.currentTime,len=bars*spb;
+    drop:()=>{ensure();if(useTrack()&&trkSrc){if(dropEnd===-2)return;dropEnd=-2;const t=ac.currentTime,len=60/(TRACK_BPM*pitch)*4;trkHP.frequency.cancelScheduledValues(t);trkHP.frequency.setValueAtTime(20,t);trkHP.frequency.exponentialRampToValueAtTime(1400,t+.25);trkHP.frequency.setValueAtTime(1400,t+len);trkHP.frequency.exponentialRampToValueAtTime(20,t+len+.05);
+        const n=ac.createBufferSource();n.buffer=nb;n.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(7000,t+len);const g=ac.createGain();g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.22,t+len);g.gain.setValueAtTime(0,t+len);n.connect(f).connect(g).connect(master);n.start(t);n.stop(t+len+.05);
+        setTimeout(()=>{kick(ac.currentTime,1.2);noiseHit(ac.currentTime,'highpass',5000,.5,.25,1.4);flash=1;dropEnd=-1},len*1000);toast('Wait for it…');return}
+      if(step<dropEnd)return;const spb=60/(BASE*pitch)/4,bars=16-(step%16)+16;dropEnd=step+bars;const t=ac.currentTime,len=bars*spb;
       const n=ac.createBufferSource();n.buffer=nb;n.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=2;f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(7000,t+len);const g=ac.createGain();g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.3,t+len);g.gain.setValueAtTime(0,t+len);n.connect(f).connect(g).connect(master);n.start(t);n.stop(t+len+.05);toast('Wait for it…')},
-    brake:()=>{if(!playing||braking){ensure();return}braking=true;clearInterval(timer);const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(VOL,t);master.gain.linearRampToValueAtTime(0,t+1.1);bus.frequency.cancelScheduledValues(t);bus.frequency.setValueAtTime(STY[style].lp,t);bus.frequency.exponentialRampToValueAtTime(120,t+1.1);
-      setTimeout(()=>{braking=false;if(playing){beat(true)}},1500)}
+    brake:()=>{if(!playing||braking){ensure();return}braking=true;clearInterval(timer);const t=ac.currentTime;if(trkSrc){const r=trkSrc.playbackRate;r.cancelScheduledValues(t);r.setValueAtTime(r.value,t);r.linearRampToValueAtTime(.04,t+1.1)}master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(VOL,t);master.gain.linearRampToValueAtTime(0,t+1.1);bus.frequency.cancelScheduledValues(t);bus.frequency.setValueAtTime(STY[style].lp,t);bus.frequency.exponentialRampToValueAtTime(120,t+1.1);
+      setTimeout(()=>{braking=false;if(trkSrc){trackStop(true)}if(playing){beat(true)}},1500)}
   };
   const hold={filter:1,echo:1};
   document.querySelectorAll('.pads button').forEach(b=>{const k=b.dataset.fx;
