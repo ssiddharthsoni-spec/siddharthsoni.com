@@ -427,9 +427,6 @@ footer{background:#000;border-top:1px solid #ffffff12}
 .ti.sm .aside{color:var(--ink);font-size:14px;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
 .ti.sm:hover .aside,.ti.sm:focus .aside,.ti.sm.on .aside{opacity:1;transform:none}
 .ti.sm:hover .yr2,.ti.sm.on .yr2{color:var(--ink)}
-.fx{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font:500 13px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid #ffffff24;border-radius:99px;padding:7px 14px;cursor:pointer}
-.fx:hover{border-color:var(--ink)}
-.fx b{font-weight:600;font-variant-numeric:tabular-nums}
 .mag{transition:transform .2s ease}
 .mag .lk{display:inline-block}
 .mag:hover .lk{animation:wig .5s ease}
@@ -584,7 +581,7 @@ body.napping #snooze .sz{transform:none}
     <div class="also">
       <p class="lbl">Also building</p>
       <div class="arow">
-        <div><h3>Genebody</h3><p>My family’s natural body-care brand in India, which I help build on the side. Its first product, a breast care oil, took four years and 323+ formulas to get right.</p><button type="button" class="fx" id="formula"><span>Mix a formula</span><b id="fxn" aria-live="polite"></b></button></div>
+        <div><h3>Genebody</h3><p>My family’s natural body-care brand in India, which I help build on the side. Its first product took four years and 323+ formulas to get right.</p></div>
         <a class="btn" href="https://www.genebodycare.in" target="_blank" rel="noopener">genebodycare.in ↗</a>
       </div>
     </div>
@@ -945,9 +942,6 @@ requestAnimationFrame(loop);
   });
   // early path: tap shows the aside on touch screens
   document.querySelectorAll('.ti.sm').forEach(li=>li.addEventListener('click',()=>li.classList.toggle('on')));
-  // Genebody: mix formulas until one works
-  const fx=$('#formula'),fxn=$('#fxn');let mixing=false;
-  fx.addEventListener('click',()=>{if(mixing)return;mixing=true;let n=0;const go=()=>{n+=Math.max(1,Math.round((323-n)/14));if(n>=323){n=323;fxn.textContent='#323 ✓ That’s the one.';fx.querySelector('span').textContent='Mix again';mixing=false;return}fxn.textContent='#'+n+(n%3?' ✗':' ✗ too oily');setTimeout(go,RMq?0:35)};fxn.textContent='';go()});
   // CTA button leans toward the cursor
   document.querySelectorAll('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{if(RMq)return;const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')});
   // contact: wavy word, high fives
