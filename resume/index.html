@@ -3,191 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Résumé of Siddharth Soni, design leader for AI products at Google.">
 <title>Résumé · Siddharth Soni</title>
-<meta name="description" content="Résumé of Siddharth Soni, product designer and builder. Lead UX for generative AI at Google Shopping.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#000;--card:#111113;--ink:#f4f1ec;--mute:#9a95a1;--soft:#c7c2cc;--line:#ffffff14}
+@page{size:Letter;margin:0.6in 0.7in 0.55in}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px max(5vw,16px);background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .home{font:600 18px 'Inter Tight',sans-serif;text-decoration:none;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:8px}
-.top .home i{width:8px;height:8px;border-radius:50%;background:var(--ink);display:inline-block}
-.top .sp{flex:1}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid #ffffff2a;background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.btn:hover{border-color:var(--ink)}
-.btn.hot{background:var(--ink);color:#0b0b0c;border-color:var(--ink)}
-.btn.hot:hover{background:#fff}
-.tog{display:inline-flex;align-items:center;gap:10px;font:500 14px Inter,sans-serif;color:var(--soft);cursor:pointer;user-select:none;padding:0 6px}
-.tog input{position:absolute;opacity:0;width:1px;height:1px}
-.tog .sw{width:38px;height:22px;border-radius:99px;background:#2a2a2e;position:relative;transition:background .25s}
-.tog .sw:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ink);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
-.tog input:checked+.sw{background:#5e5e64}
-.tog input:checked+.sw:after{transform:translateX(16px)}
-.tog input:focus-visible+.sw{outline:2px solid var(--ink);outline-offset:2px}
-main{max-width:920px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,16px) 96px}
-h1{font:500 clamp(48px,8vw,96px)/.95 'Inter Tight',sans-serif;letter-spacing:-.05em;margin:0}
-.meta{margin:16px 0 0;color:var(--mute);font-size:15px}
-.meta a{text-decoration:none;border-bottom:1px solid #ffffff40}
-.meta a:hover{border-color:var(--ink)}
-.sum{margin:28px 0 0;font:400 clamp(19px,2.1vw,24px)/1.45 'Inter Tight',sans-serif;letter-spacing:-.015em;max-width:36em}
-.human{margin:22px 0 0;padding:18px 22px;border-left:2px solid var(--ink);max-width:40em}
-.human .hk{margin:0 0 4px;font-size:13px;color:var(--mute)}
-.human p:not(.hk){margin:0 0 8px;color:var(--soft);font-size:16px;line-height:1.55}
-.quick{display:none;margin:28px 0 0;padding:22px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
-.quick p{margin:0 0 6px;color:var(--mute);font-size:13px}
-.quick ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.quick li{font-size:16px}
-.quick li b{font-weight:600}
-body.short .quick{display:block;animation:in .35s ease}
-body.short .full{display:none}
-@keyframes in{from{opacity:0;transform:translateY(6px)}}
-h2{font:500 13px Inter,sans-serif;color:var(--mute);margin:clamp(44px,6vw,64px) 0 16px;letter-spacing:.02em}
-.job{border-radius:22px;background:var(--card);border:1px solid var(--line);padding:clamp(20px,3vw,32px);margin-bottom:14px;transition:border-color .25s,transform .25s}
-.job:hover{border-color:#ffffff2a;transform:translateY(-2px)}
-.jh{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;align-items:baseline}
-.jh h3{margin:0;font:500 26px/1.15 'Inter Tight',sans-serif;letter-spacing:-.03em}
-.jh time{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.role{margin:4px 0 0;color:var(--mute);font-size:15px}
-.it{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
-.it li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--line)}
-.it li b{font-weight:600;font-size:15px}
-.it li b small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
-.it li span{color:var(--soft);font-size:15px}
-.it.plain li{grid-template-columns:minmax(0,1fr)}
-.it li:hover b{color:#fff}
-.edu{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.edu .job{margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips i{font-style:normal;font-size:14px;color:var(--ink);border:1px solid #ffffff24;border-radius:99px;padding:5px 12px;transition:background .2s,color .2s,transform .2s}
-.chips i:hover{background:var(--ink);color:#0b0b0c;transform:translateY(-2px)}
-.edu h3{font-size:20px}
-.foot{margin-top:56px;display:flex;gap:10px;flex-wrap:wrap}
-.hint{color:#5e5e64;font-size:13px;margin-left:4px}
-@media (max-width:640px){.it li{grid-template-columns:minmax(0,1fr)}.tog .lbt{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media print{
-  .chips{gap:4pt}.chips i{border:0;padding:0;font-size:9.5pt}.chips i:not(:last-child):after{content:","}
-  :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--soft:#222;--line:#ddd}
-  body{font-size:10pt;line-height:1.35}
-  .top,.foot,.quick{display:none!important}
-  .human{padding:4pt 0 4pt 10pt;margin-top:8pt}.human p{font-size:9.5pt!important}
-  body.short .full{display:block!important}
-  main{padding:0;max-width:none}
-  h1{font-size:26pt}
-  .sum{font-size:11pt;margin-top:8pt}
-  h2{margin:14pt 0 6pt;color:#333}
-  .job{border:0;border-radius:0;padding:0;margin-bottom:8pt;break-inside:avoid}
-  .jh h3{font-size:13pt}
-  .it{margin-top:4pt}
-  .it li{padding:4pt 0;grid-template-columns:minmax(0,11em) minmax(0,1fr)}
-  .it li b,.it li span{font-size:9.5pt}
-  @page{margin:.5in .55in}
+:root{--ink:#1c1a17;--soft:#57524a;--mute:#8a8378;--line:#e4dfd6;--acc:#b4532f}
+body{margin:0;font:400 9.5pt/1.5 Inter,Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+
+/* header */
+header{padding-bottom:15pt;border-bottom:.75pt solid var(--line)}
+h1{font:600 28pt/1 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;margin:0}
+.title{margin:7pt 0 0;font:500 11.5pt 'Inter Tight',Inter,sans-serif;color:var(--acc)}
+.meta{margin:9pt 0 0;color:var(--soft);font-size:9pt;display:flex;flex-wrap:wrap;gap:4pt 16pt}
+.sum{margin:13pt 0 0;font-size:10.2pt;line-height:1.6;color:#2a2723;max-width:6.4in}
+
+/* sections: label column + content column */
+section{position:relative;padding:16pt 0 2pt 1.5in;border-bottom:.75pt solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{position:absolute;left:0;top:17pt;margin:0;font:600 7.8pt Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.body>*:first-child{margin-top:0}
+
+.how p{margin:0 0 12pt;font-size:10pt;line-height:1.6;color:#2a2723}
+
+.co{margin:0 0 14pt}
+.co-h,.role{break-after:avoid}
+.co-h{display:flex;justify-content:space-between;align-items:baseline;gap:12pt}
+.co-h h3{margin:0;font:600 12.5pt 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em}
+.co-h time{font-size:8.8pt;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.role{margin:2pt 0 0;color:var(--soft);font-size:9.2pt}
+
+.proj{margin:9pt 0 0;break-inside:avoid}
+.proj-h{display:flex;justify-content:space-between;align-items:baseline;gap:12pt}
+.proj-h b{font-weight:600;font-size:10pt}
+.proj-h span{font-size:8.6pt;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.proj p{margin:3pt 0 0;color:#36322d}
+
+.list{margin:0 0 12pt}
+.list .proj:first-child{margin-top:0}
+
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:0 18pt;margin-bottom:12pt}
+.edu b{display:block;font:600 10.4pt 'Inter Tight',Inter,sans-serif}
+.edu span{color:var(--soft);font-size:9.2pt}
+
+.sk{margin:0 0 8pt;break-inside:avoid;display:grid;grid-template-columns:.85in 1fr;align-items:start;gap:0 8pt}
+.sk b{font-weight:600;font-size:9.4pt;padding-top:2pt}
+.chips{display:flex;flex-wrap:wrap;gap:5pt}
+.chips i{font-style:normal;font-size:8.8pt;padding:2.5pt 8pt;border:.75pt solid var(--line);border-radius:20pt;color:#36322d;background:#faf8f4}
+
+@media screen{
+  html{background:#f3efe8}
+  body{font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px max(4vw,16px);background:rgba(243,239,232,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top .home{font:600 17px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+  .top .sp{flex:1}
+  .btn{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:99px;border:1px solid #d9d3c8;font:500 14px Inter,sans-serif;background:#fff}
+  .btn.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .paper{max-width:860px;margin:36px auto 64px;background:#fff;border-radius:18px;box-shadow:0 1px 2px #0000000d,0 20px 60px -30px #00000033;padding:clamp(28px,6vw,64px)}
+  h1{font-size:clamp(34px,5vw,46px)}
+  .title{font-size:17px}.meta{font-size:14px}.sum{font-size:16px;max-width:none}
+  section{padding:28px 0 8px 190px}h2{top:31px;font-size:11px}
+  .how p{font-size:15.5px}
+  .co-h h3{font-size:20px}.role,.proj-h span,.co-h time{font-size:13px}
+  .proj{margin-top:14px}.proj-h b{font-size:15.5px}
+  .edu b{font-size:16px}.edu span{font-size:14px}
+  .sk{grid-template-columns:110px 1fr}.sk b{font-size:14px}.chips i{font-size:13px;padding:4px 11px}
+  .meta a:hover,.top .home:hover{text-decoration:underline}
 }
+@media screen and (max-width:640px){
+  section{padding:22px 0 6px}h2{position:static;margin-bottom:12px}
+  .edu{grid-template-columns:1fr;gap:12px}
+  .sk{grid-template-columns:1fr;gap:6px}
+  .paper{margin:0;border-radius:0;box-shadow:none}
+  .top .hide-sm{display:none}
+}
+@media print{.top{display:none}.paper{padding:0}}
 </style>
 </head>
 <body>
 <nav class="top" aria-label="Résumé">
-  <a class="home" href="../index.html"><i></i>Siddharth Soni</a>
+  <a class="home" href="../index.html">Siddharth Soni</a>
   <span class="sp"></span>
-  <label class="tog"><input type="checkbox" id="short"><span class="sw" aria-hidden="true"></span><span><span class="lbt">The </span>30-second version</span></label>
+  <a class="btn hide-sm" href="../index.html">Back to site</a>
   <a class="btn hot" href="Siddharth_Soni_Resume.pdf" download>Download PDF</a>
 </nav>
+<main class="paper">
 
-<main>
-  <header>
-    <h1>Siddharth Soni</h1>
-    <p class="meta">Design Leader, AI Products · New York, NY · <a href="mailto:ssiddharthsoni@gmail.com">ssiddharthsoni@gmail.com</a> · <a href="https://www.linkedin.com/in/designtoinfluence/" target="_blank" rel="noopener">LinkedIn</a></p>
-    <p class="sum">Design leader with 12+ years shaping 0-1 generative AI, fintech, and enterprise products at Google, Intuit TurboTax, and Amazon. I set product vision, lead multi-team design efforts of 10+ designers, and partner with PM, engineering, and research leadership to ship AI experiences at the scale of billions of users, while staying hands-on with prototypes and prompts.</p>
-    <div class="human">
-      <p class="hk">How I work</p>
-      <p>I build with a moral compass, a good feel for the technology, a real understanding of people, and a sense of taste. I’d rather ship and learn than wait for perfect, I own the outcome, and I try to have fun along the way.</p>
-    </div>
-  </header>
+<header>
+  <h1>Siddharth Soni</h1>
+  <p class="title">Design Leader, AI Products</p>
+  <p class="meta">
+    <span>New York, NY</span>
+    <a href="mailto:ssiddharthsoni@gmail.com">ssiddharthsoni@gmail.com</a>
+    <a href="https://www.siddharthsoni.com">siddharthsoni.com</a>
+    <a href="https://www.linkedin.com/in/designtoinfluence/">linkedin.com/in/designtoinfluence</a>
+  </p>
+  <p class="sum">Design leader with 12+ years shaping 0-1 generative AI, fintech, and enterprise products at Google, Intuit TurboTax, and Amazon. I set product vision, lead multi-team design efforts of 10+ designers, and partner with PM, engineering, and research leadership to ship AI experiences at the scale of billions of users, while staying hands-on with prototypes and prompts.</p>
+</header>
 
-  <section class="quick" aria-label="The 30-second version">
-    <p>In a hurry? Here’s the short version.</p>
-    <ul>
-      <li><b>Now:</b> UX Lead for AI Commerce at Google, leading 10+ designers across 5 workstreams on Generative Viewers.</li>
-      <li><b>Biggest launch:</b> Try on You, from engineering demo to Google I/O 2025 in 4 months.</li>
-      <li><b>Leadership:</b> acting PM on 3D and 360; set the Magi vision without PM support; aligned 10+ product areas on merchant trust.</li>
-      <li><b>Before:</b> TurboTax’s first AI assistant and TurboTax Live at Intuit; enterprise tools at Amazon.</li>
-      <li><b>Builder:</b> prototypes in Google AI Studio, Claude Code and Python.</li>
-    </ul>
-  </section>
+<section class="how">
+  <h2>How I work</h2>
+  <div class="body"><p>I build with a moral compass, a good feel for the technology, a real understanding of people, and a sense of taste. I’d rather ship and learn than wait for perfect, I own the outcome, and I try to have fun along the way.</p></div>
+</section>
 
-  <div class="full">
-    <h2>Experience</h2>
-
-    <article class="job">
-      <div class="jh"><h3>Google</h3><time>Apr 2019 – Present</time></div>
+<section>
+  <h2>Experience</h2>
+  <div class="body">
+    <div class="co">
+      <div class="co-h"><h3>Google</h3><time>Apr 2019 – Present</time></div>
       <p class="role">Senior UX Designer, UX Lead for AI Commerce · New York, NY</p>
-      <ul class="it">
-        <li><b>Generative Viewers<small>2026 – Present</small></b><span>Lead the UX vision and a team of 10+ designers across 5 workstreams for real-time generative product pages across AI Mode, Search, Gemini, and YouTube; expanded ungrounded product coverage by 18% with 98% factuality. Translate the design system into prompts engineers run in Google AI Studio.</span></li>
-        <li><b>Try on You<small>2024 – 2025</small></b><span>Owned end-to-end UX and product strategy, taking an engineering demo to launch at Google I/O 2025 in 4 months; ran design reviews with leadership and extended it to YouTube, Ads, Images, and Lens. The most shared story in Google Shopping’s 15-year history; presented it on external stages.</span></li>
-        <li><b>3D, 360 &amp; generative video<small>2024 – 2025</small></b><span>UX lead and acting PM after our PM left; shipped 12+ launches across 6+ surfaces in a year, with generative product spins reaching 1.1B+ impressions.</span></li>
-        <li><b>Magi, LLM Shopping<small>2023 – 2024</small></b><span>Set the product vision and 2024 strategy without PM support for Google’s first LLM-powered shopping experience (Apparel and Single Product, Search Labs); aligned it with the Search UX Framework team.</span></li>
-        <li><b>Merchant Trust &amp; Signals<small>2021 – 2022</small></b><span>Domain lead for merchant trust; aligned 10+ product areas to launch trust signals, badges, and rating pages across 8 core Google surfaces.</span></li>
-        <li><b>Local Shopping &amp; COVID-19<small>2020 – 2021</small></b><span>Designed core local inventory and fulfillment patterns (“In stock”, “Curbside pickup”), recognized on Alphabet’s Q4 2021 earnings call.</span></li>
-        <li><b>Next Billion Users Commerce<small>2019 – 2020</small></b><span>Led design and 30+ field research sessions across India, Brazil, Indonesia, and Mexico, launching Free Shopping in India (1.9x inventory growth).</span></li>
-      </ul>
-    </article>
 
-    <article class="job">
-      <div class="jh"><h3>Intuit TurboTax</h3><time>Jul 2016 – Mar 2019</time></div>
-      <p class="role">Senior UX Designer · San Diego, CA</p>
-      <ul class="it">
-        <li><b>AI Conversational Assistant</b><span>Led UX across multiple scrum teams for TurboTax’s first AI assistant and self-help engine, simplifying complex tax and financial compliance workflows.</span></li>
-        <li><b>TurboTax Live</b><span>Co-led design for the launch of filing with a live CPA, including two-way secure messaging, expert review flows, and legal and financial consent.</span></li>
-      </ul>
-    </article>
+      <div class="proj"><div class="proj-h"><b>Generative Viewers</b><span>2026 – Present</span></div>
+        <p>Lead the UX vision and a team of 10+ designers across 5 workstreams for real-time generative product pages across AI Mode, Search, Gemini, and YouTube. Expanded ungrounded product coverage by 18% with 98% factuality, and translate the design system into prompts engineers run in Google AI Studio.</p></div>
 
-    <article class="job">
-      <div class="jh"><h3>Earlier</h3><time>2015 – 2016</time></div>
-      <ul class="it" style="margin-top:6px">
-        <li style="border-top:0"><b>Amazon<small>UX Designer, Seattle · 2015 – 2016</small></b><span>Enterprise workflows for Amazon Business Customer Service: order search, line of credit, and automated invoicing.</span></li>
-        <li><b>Netlink<small>UX Designer, Remote · 2016</small></b><span>BI dashboards and analytics workflows; introduced user-centered design processes and style guides.</span></li>
-      </ul>
-    </article>
+      <div class="proj"><div class="proj-h"><b>Try on You</b><span>2024 – 2025</span></div>
+        <p>Owned end-to-end UX and product strategy, taking an engineering demo to launch at Google I/O 2025 in 4 months. Ran design reviews with leadership and extended it to YouTube, Ads, Images, and Lens. The most shared story in Google Shopping’s 15-year history; presented it on external stages.</p></div>
 
-    <h2>Side projects &amp; builder experience</h2>
-    <article class="job">
-      <ul class="it" style="margin-top:0">
-        <li style="border-top:0;padding-top:0"><b>Chirpy<small>2026</small></b><span>Built an internal voice-to-text dictation app on Gemini Flash for Google employees, achieving 4x faster prompt generation.</span></li>
-        <li><b>Developer &amp; Design Tools</b><span>A Figma plugin for background removal, an early mobile “Do Not Disturb” utility, and a worker-matching platform in India.</span></li>
-      </ul>
-    </article>
+      <div class="proj"><div class="proj-h"><b>3D, 360 &amp; generative video</b><span>2024 – 2025</span></div>
+        <p>UX lead and acting PM after our PM left. Shipped 12+ launches across 6+ surfaces in a year, with generative product spins reaching 1.1B+ impressions.</p></div>
 
-    <h2>Education</h2>
-    <div class="edu">
-      <article class="job"><h3 style="margin:0;font:500 20px/1.2 'Inter Tight',sans-serif;letter-spacing:-.02em">University of Michigan, Ann Arbor</h3><p class="role">Master of Science in Human-Computer Interaction</p></article>
-      <article class="job"><h3 style="margin:0;font:500 20px/1.2 'Inter Tight',sans-serif;letter-spacing:-.02em">RGPV, India</h3><p class="role">Bachelor of Engineering in Computer Science</p></article>
+      <div class="proj"><div class="proj-h"><b>Magi, LLM Shopping</b><span>2023 – 2024</span></div>
+        <p>Set the product vision and 2024 strategy without PM support for Google’s first LLM-powered shopping experience (Apparel and Single Product, Search Labs), aligned with the Search UX Framework team.</p></div>
+
+      <div class="proj"><div class="proj-h"><b>Merchant Trust &amp; Signals</b><span>2021 – 2022</span></div>
+        <p>Domain lead for merchant trust. Aligned 10+ product areas to launch trust signals, badges, and rating pages across 8 core Google surfaces.</p></div>
+
+      <div class="proj"><div class="proj-h"><b>Local Shopping &amp; COVID-19</b><span>2020 – 2021</span></div>
+        <p>Designed core local inventory and fulfillment patterns (“In stock”, “Curbside pickup”), recognized on Alphabet’s Q4 2021 earnings call.</p></div>
+
+      <div class="proj"><div class="proj-h"><b>Next Billion Users Commerce</b><span>2019 – 2020</span></div>
+        <p>Led design and 30+ field research sessions across India, Brazil, Indonesia, and Mexico, launching Free Shopping in India with 1.9x inventory growth.</p></div>
     </div>
 
-    <h2>Skills &amp; competencies</h2>
-    <article class="job">
-      <ul class="it" style="margin-top:0">
-        <li style="border-top:0;padding-top:0"><b>Leadership &amp; Design</b><span class="chips"><i>Design leadership</i><i>AI/LLM UX</i><i>0-1 Product Strategy</i><i>Systems Thinking</i><i>Rapid Prototyping</i><i>Design Systems</i></span></li>
-        <li><b>Technical &amp; Tools</b><span class="chips"><i>Figma</i><i>Prompt Engineering (Google AI Studio)</i><i>Claude Code CLI</i><i>Python</i><i>Node.js</i><i>MCP</i></span></li>
-      </ul>
-    </article>
-  </div>
+    <div class="co">
+      <div class="co-h"><h3>Intuit TurboTax</h3><time>Jul 2016 – Mar 2019</time></div>
+      <p class="role">Senior UX Designer · San Diego, CA</p>
+      <div class="proj"><div class="proj-h"><b>AI Conversational Assistant</b></div>
+        <p>Led UX across multiple scrum teams for TurboTax’s first AI assistant and self-help engine, simplifying complex tax and financial compliance workflows.</p></div>
+      <div class="proj"><div class="proj-h"><b>TurboTax Live</b></div>
+        <p>Co-led design for the launch of filing with a live CPA, including two-way secure messaging, expert review flows, and legal and financial consent.</p></div>
+    </div>
 
-  <div class="foot">
-    <a class="btn" href="../index.html">←︎ Back to the record</a>
-    <a class="btn" href="../index.html#think">How I think →︎</a>
-    <a class="btn" href="Siddharth_Soni_Resume.pdf" download>Download PDF</a>
+    <div class="co">
+      <div class="co-h"><h3>Amazon</h3><time>2015 – 2016</time></div>
+      <p class="role">UX Designer · Seattle, WA</p>
+      <div class="proj" style="margin-top:4pt"><p>Enterprise workflows for Amazon Business Customer Service: order search, line of credit, and automated invoicing.</p></div>
+    </div>
+
+    <div class="co">
+      <div class="co-h"><h3>Netlink</h3><time>2016</time></div>
+      <p class="role">UX Designer · Remote</p>
+      <div class="proj" style="margin-top:4pt"><p>BI dashboards and analytics workflows; introduced user-centered design processes and style guides.</p></div>
+    </div>
   </div>
+</section>
+
+<section>
+  <h2>Side projects</h2>
+  <div class="body list">
+    <div class="proj"><div class="proj-h"><b>Chirpy</b><span>2026</span></div>
+      <p>Built an internal voice-to-text dictation app on Gemini Flash for Google employees, achieving 4x faster prompt generation.</p></div>
+    <div class="proj"><div class="proj-h"><b>Developer &amp; design tools</b></div>
+      <p>A Figma plugin for background removal, an early mobile “Do Not Disturb” utility, and a worker-matching platform in India.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="body edu">
+    <div><b>University of Michigan, Ann Arbor</b><span>M.S., Human-Computer Interaction</span></div>
+    <div><b>RGPV, India</b><span>B.E., Computer Science</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <div class="body">
+    <div class="sk"><b>Leadership</b><div class="chips"><i>Design leadership</i><i>AI/LLM UX</i><i>0-1 product strategy</i><i>Systems thinking</i><i>Rapid prototyping</i><i>Design systems</i></div></div>
+    <div class="sk"><b>Tools</b><div class="chips"><i>Figma</i><i>Prompt engineering (Google AI Studio)</i><i>Claude Code</i><i>Python</i><i>Node.js</i><i>MCP</i></div></div>
+  </div>
+</section>
+
 </main>
-
-<script>
-const sh=document.getElementById('short');
-sh.addEventListener('change',()=>{document.body.classList.toggle('short',sh.checked);scrollTo({top:0})});
-
-</script>
 </body>
 </html>
