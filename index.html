@@ -757,6 +757,73 @@ body:after{opacity:.035}
 .adv iframe{width:100%;height:100%;border:0;display:block}
 .adin p{color:#f2eee7;text-align:center;font-size:14px;margin:14px 0 0}
 .adx{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:0;background:#f8f5f0;color:#1a1815;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+
+/* ================= SKY: sunset → dusk → night → dawn → day ================= */
+.hero{background:radial-gradient(55% 55% at 72% 40%,#ffffff55,transparent 70%),linear-gradient(180deg,#f8e6d8 0%,#f4d3cb 45%,#e6c0cf 75%,#c9b6dc 100%)!important}
+.hero h1 i{color:#9d86c9}
+.stats{--edge:0%;background:linear-gradient(180deg,#c9b6dc 0%,#8f8cc0 55%,#5e6699 100%)!important;--ink:#fbf8ff;--mute:#e7e3f6;color:var(--ink)}
+.stats b{color:#fff}.stats>div>span,.st2 .sub>span{color:#ecebfa!important}
+.st2:hover{background:#ffffff14}.st2 .hint{color:#ffffffaa}
+#work{background:linear-gradient(180deg,#5e6699 0,#2c3866 260px,#16213f 700px,#121b35 70%,#0e1730 100%)!important}
+.think{background:linear-gradient(180deg,#0e1730 0,#0b1226 300px,#0a1022 100%)!important}
+.think:before{background:radial-gradient(1.2px 1.2px at 12% 18%,#fff9,transparent),radial-gradient(1px 1px at 28% 42%,#fff7,transparent),radial-gradient(1.4px 1.4px at 47% 12%,#fffa,transparent),radial-gradient(1px 1px at 63% 33%,#fff6,transparent),radial-gradient(1.3px 1.3px at 78% 22%,#fff9,transparent),radial-gradient(1px 1px at 88% 48%,#fff6,transparent),radial-gradient(1.2px 1.2px at 35% 70%,#fff5,transparent),radial-gradient(1px 1px at 70% 76%,#fff5,transparent),radial-gradient(1.1px 1.1px at 92% 85%,#fff6,transparent),radial-gradient(1px 1px at 8% 88%,#fff5,transparent),radial-gradient(40% 30% at 85% 8%,#7f93d61c,transparent 70%)!important}
+.offc{background:linear-gradient(180deg,#0a1022 0,#262f5c 160px,#7d6a9c 320px,#d9aebb 440px,#f3d6cf 560px,#f6ddd2 100%)!important}
+.cta{background:linear-gradient(180deg,#f6ddd2 0,#e4e6f1 30%,#d6e4f1 100%)!important}
+.cta:before{background:radial-gradient(55% 70% at 20% 50%,#ffffffa0,transparent 70%)!important}
+.contact{background:linear-gradient(180deg,#d6e4f1 0,#f3f1ea 40%,#faf7f1 100%)!important}
+footer{background:#faf7f1!important}
+/* night palette for work + think */
+#work,.think{--ink:#f3f0ea;--mute:#a7b1c8;color:var(--ink)}
+#work h2 .sf,.think h2 .sf{color:#c3b6ec!important}
+#work .lbl .no,.think .lbl .no{color:var(--ink);border-right-color:#ffffff30}
+.ti.big .proj,.also{background:#18264a!important;border:1px solid #ffffff12!important;box-shadow:0 30px 60px -40px #000a!important}
+.proj>div:last-child{background:#21315a!important}
+.proj .one,.ti.sm p,.arow p{color:#cdd5e6!important}
+.proj .num{border-top-color:#ffffff18}
+.proj .meta{color:var(--mute)}
+.tline:before{background:#ffffff24}
+.tline:after{background:#f3f0ea}
+.ti:after{background:#16213f!important;border-color:#7d8bb3!important}
+.ti.big.seen:after{background:#f3f0ea!important;border-color:#f3f0ea!important;box-shadow:0 0 0 5px #ffffff1a!important}
+.ti.sm .yr2{color:var(--mute)}
+.ti.sm .aside{color:#c3b6ec}
+.press a{color:var(--ink);border-color:#ffffff2e}
+.press a:hover{background:#ffffff12;border-color:var(--ink)}
+.msg .av{background:#2a3a66;color:#c7cfe2}
+.msg p,.typing{background:#24345e;color:var(--ink)}
+.onstage figcaption{color:var(--mute)}
+#work .btn,.also .btn{color:var(--ink);border-color:#ffffff33;background:transparent}
+#work .btn:hover,.also .btn:hover{border-color:var(--ink);background:#ffffff12}
+.watch{background:#f3f0ea;color:#121b35;border-color:transparent}
+.watch .pl{background:#121b35;color:#fff}
+.tk-lead{color:#dfe4f1!important}
+.tk-k,.tk-k span{color:var(--mute)}
+.bl{border-color:#ffffff1a!important}
+.bl .n{color:#7d8bb3}
+.bl:not([open]) .t{color:#8f9abb}
+.bl .pm:before,.bl .pm:after{background:var(--ink)}
+.bl p{color:#cdd5e6}
+.lead2{background:#ffffff0b!important;border:1px solid #ffffff17!important;backdrop-filter:blur(6px)}
+.lead2:hover{border-color:#ffffff33!important}
+.lead2 p{color:#c4cce0}
+.lead2 .ic{background:#ffffff10;border-color:#ffffff1a;color:var(--ink)}
+.lead2:hover .ic{background:#ffffff1c}
+/* dawn + day text */
+.offc,.cta,.contact{--ink:#1d1a24;--mute:#6c6578;color:var(--ink)}
+.offc .lbl,.offc .lbl .no{color:#f3f0ea!important}
+.offc .lbl .no{border-right-color:#ffffff40!important}
+.offc h2{color:#fff8f2}
+.offc h2 .sf{color:#ffd9e4!important}
+.hc{background:#fff8f4d9!important;backdrop-filter:blur(8px)}
+.cta h2 .sf{color:#5c6fa3!important}
+.contact h2 .sf,.contact h2 i.sf{color:#7b6aa8!important}
+/* nav follows the sky */
+nav.night{background:rgba(14,22,46,.72)!important;border-bottom-color:#ffffff12!important;--ink:#f3f0ea;--mute:#b5bed4;color:var(--ink)}
+nav.night .logo{color:var(--ink)}nav.night .logo i{background:var(--ink)}
+nav.night .links a{color:var(--mute)}nav.night .links a:hover{color:var(--ink);background:#ffffff12}
+nav.night .btn{color:var(--ink);border-color:#ffffff33}
+nav.night .btn.on{background:var(--ink);color:#0e1730}
+#bar{background:#c3b6ec}
 </style>
 </head>
 <body>
@@ -1249,8 +1316,9 @@ requestAnimationFrame(loop);
 
 /* ---------- nav adapts to the section under it ---------- */
 (()=>{const nav=document.querySelector('nav'),hero=document.querySelector('.hero'),cta=document.querySelector('.cta');
-  const f=()=>{const y=nav.offsetHeight/2;const hb=hero.getBoundingClientRect(),cb=cta.getBoundingClientRect();const overHero=hb.bottom>y,overCta=cb.top<y&&cb.bottom>y;
-    nav.classList.toggle('light',!overHero&&!overCta);nav.classList.toggle('dark2',overCta)};
+  const darkEls=[document.querySelector('.stats'),document.querySelector('#work'),document.querySelector('.think')];
+  const f=()=>{const y=nav.offsetHeight/2;const dark=darkEls.some(e=>{const r=e.getBoundingClientRect();return r.top<y&&r.bottom>y});
+    nav.classList.toggle('night',dark);nav.classList.remove('dark2');nav.classList.add('light')};
   addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 
 /* ---------- the Nokia ad ---------- */
