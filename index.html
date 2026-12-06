@@ -444,6 +444,58 @@ footer{background:#000;border-top:1px solid #ffffff12}
 .burst{position:fixed;pointer-events:none;z-index:90;font-size:20px;animation:burst .8s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media (prefers-reduced-motion:reduce){.st2 .sub>span,.proj>div:last-child,.ti.sm .aside,.mag:hover .lk,.wavy i span,.hi5.go .hand5,.burst{animation:none!important;transition:none!important;transform:none!important}}
+
+/* how I think */
+.think{background:#161619}
+.offc{background:#0b0b0d}
+.think h2{font-size:clamp(40px,6vw,88px);font-weight:500;letter-spacing:-.05em;line-height:.95;margin:0 0 clamp(28px,4vw,48px)}
+.tk-k{font-size:13px;color:var(--mute);margin:0 0 12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tk-k span{color:#5e5e64}
+.tk-k2{margin-top:clamp(40px,5vw,64px)}
+.bl{border-top:1px solid #ffffff14}
+.bl:last-child{border-bottom:1px solid #ffffff14}
+.bl summary{list-style:none;display:grid;grid-template-columns:3em minmax(0,1fr) 20px;gap:12px;align-items:center;padding:20px 0;cursor:pointer}
+.bl summary::-webkit-details-marker{display:none}
+.bl .n{font:500 13px Inter,sans-serif;color:#5e5e64;font-variant-numeric:tabular-nums}
+.bl .t{font:500 clamp(22px,2.6vw,34px)/1.15 'Inter Tight',Inter,sans-serif;letter-spacing:-.03em;transition:transform .3s ease,color .3s}
+.bl summary:hover .t{transform:translateX(6px)}
+.bl:not([open]) .t{color:#9a95a1}
+.bl .pm{position:relative;width:14px;height:14px}
+.bl .pm:before,.bl .pm:after{content:"";position:absolute;left:0;top:6.5px;width:14px;height:1.5px;background:var(--ink);transition:transform .3s ease}
+.bl .pm:after{transform:rotate(90deg)}
+.bl[open] .pm:after{transform:rotate(0)}
+.bl p{margin:0 0 22px 3em;padding-left:12px;max-width:38em;color:#c7c2cc;font-size:17px;line-height:1.55;animation:blin .35s ease}
+@keyframes blin{from{opacity:0;transform:translateY(-6px)}}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.flip{position:relative;min-height:300px;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;perspective:1200px}
+.flip>span{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:24px;border:1px solid #ffffff12;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.flip .fr{background:#1d1d21}
+.flip .bk{background:#f2f2f3;color:#0b0b0c;transform:rotateY(180deg)}
+.flip.on .fr{transform:rotateY(-180deg)}
+.flip.on .bk{transform:rotateY(0)}
+.flip:hover .fr{border-color:#ffffff30}
+.flip:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:24px}
+.flip .ic{font-size:30px}
+.flip b{font:500 22px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em}
+.flip .fr>span:not(.ic){color:#b9b4bf;font-size:15px;line-height:1.5}
+.flip i{margin-top:auto;font-style:normal;font-size:13px;color:var(--mute)}
+.flip .bk i{color:#55555b}
+.flip .ip{font-size:13px;color:#55555b}
+.flip .bk b{font-size:24px}
+.tk-proof{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.stage2{margin:0}
+.stage2 img{display:block;width:100%;height:auto;border-radius:20px;transition:transform .4s ease}
+.stage2:hover img{transform:scale(1.015) rotate(-.4deg)}
+.stage2 figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.qs2 blockquote{margin:0 0 14px;padding:22px 24px;border-radius:20px;background:#1d1d21;border:1px solid #ffffff0f;font:400 19px/1.45 'Inter Tight',Inter,sans-serif;letter-spacing:-.01em;transition:transform .25s ease}
+.qs2 blockquote:hover{transform:translateY(-3px) rotate(-.4deg)}
+.qs2 cite{display:block;margin-top:12px;font:400 13px Inter,sans-serif;font-style:normal;color:var(--mute)}
+@media (max-width:860px){.tk-proof{grid-template-columns:minmax(0,1fr)}.bl p{margin-left:0;padding-left:0}}
+@media (prefers-reduced-motion:reduce){.flip>span,.bl p,.bl .t,.stage2 img,.qs2 blockquote{transition:none!important;animation:none!important}}
+
+.press{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.press a{font:500 13px Inter,sans-serif;color:var(--ink);text-decoration:none;border:1px solid #ffffff24;border-radius:99px;padding:6px 12px;transition:border-color .2s,background .2s,transform .2s}
+.press a:hover{border-color:var(--ink);background:#ffffff0d;transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -452,7 +504,7 @@ footer{background:#000;border-top:1px solid #ffffff12}
 <nav aria-label="Main">
   <a class="logo" href="#top">SS<i></i></a>
   <div class="links">
-    <a href="#work">Work</a><a href="#portfolio" data-lock>Full portfolio ↗</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="#think">How I think</a><a href="resume/">Résumé</a><a href="#portfolio" data-lock>Full portfolio ↗</a><a href="#contact">Contact</a>
   </div>
   <button class="btn play" id="play2" aria-pressed="false"><span class="eq"><b></b><b></b><b></b></span><span>Play</span></button>
 </nav>
@@ -482,11 +534,11 @@ footer{background:#000;border-top:1px solid #ffffff12}
     <div class="phead"><div><p class="lbl">Work and the path here</p><h2>From film sets to frontier AI.</h2></div><a class="btn" href="#portfolio" data-lock>Full portfolio ↗</a></div>
     <ol class="tline">
       <li class="ti big" id="genviewer"><span class="yr2">2026</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Generative Viewers</h3><p class="one">Product pages that Google generates in real time from what you asked, so the page answers your question instead of showing everyone the same thing.</p><p class="num"><b>+18%</b><span>coverage</span></p></div><div><img class="media" src="media/gv.jpg" alt="Generated product viewers for a sneaker, a stroller, a jacket, an outfit and sofas" width="2000" height="1001" decoding="async"></div></div></li>
-      <li class="ti big" id="chirpy"><span class="yr2">2026</span><div class="proj"><div class="pt"><p class="meta">Side project, designed and built</p><h3>Chirpy</h3><p class="one">Voice-to-text for Googlers: speak into any app, and Gemini Flash turns it into clean, formatted text.</p><p class="num"><b>4×</b><span>faster prompting</span></p></div><div><video class="media dark" src="media/chirpy.mp4" poster="media/chirpy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dictating a prompt with Chirpy: spoken words turn into a formatted, numbered request"></video><img class="media still dark" src="media/chirpy-poster.jpg" alt="Chirpy"></div></div></li>
-      <li class="ti big" id="tryon"><span class="yr2">2025</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Try on You</h3><p class="one">Shoppers see clothes on a photo of themselves. Taken from engineering demo to the Google I/O stage in four months.</p><p class="num"><b>I/O 2025</b><span>launch</span></p></div><div><video class="media" src="media/toy.mp4" poster="media/toy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Try on You: a model wearing different garments, and the try-on button on a product page"></video><img class="media still" src="media/toy-poster.jpg" alt="Try on You"></div></div></li>
-      <li class="ti big" id="spins"><span class="yr2">2024</span><div class="proj"><div class="pt"><p class="meta">UX lead, acting PM</p><h3>3D, 360 and generative video</h3><p class="one">Spins, generated videos and 3D models, so shoppers can see a product from every side before they buy.</p><p class="num"><b>1.1B+</b><span>impressions</span></p></div><div><video class="media" src="media/spin.mp4" poster="media/spin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Product photos turned into a 360 spin, a generated video and a 3D model in a room"></video><img class="media still" src="media/spin-poster.jpg" alt="3D, 360 and generative video"></div></div></li>
-      <li class="ti big" id="magi"><span class="yr2">2023</span><div class="proj"><div class="pt"><p class="meta">UX lead, apparel</p><h3>Magi</h3><p class="one">Google Shopping’s first LLM experience. I led UX for apparel, one of three launch verticals for the generative Search work that became AI Overviews.</p><p class="num"><b>1 of 3</b><span>launch verticals</span></p></div><div><video class="media" src="media/magi.mp4" poster="media/magi-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Google search for a commuter bike turning into generative shopping results, then a follow-up for e-bikes in red"></video><img class="media still" src="media/magi-poster.jpg" alt="Magi generative shopping results"></div></div></li>
-      <li class="ti big" id="trust"><span class="yr2">2020</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Merchant trust and local shopping</h3><p class="one">“In stock” and curbside signals during COVID-19, and trust signals that help people buy from stores they don’t know.</p><p class="num"><b>+50%</b><span>merchant viewer users</span></p></div><div><img class="media" src="media/trust.jpg" alt="The merchant page from 2020 to the 18-month vision" width="2048" height="1056" loading="lazy" decoding="async"></div></div></li>
+      <li class="ti big" id="chirpy"><span class="yr2">2026</span><div class="proj"><div class="pt"><p class="meta">Side project, designed and built</p><h3>Chirpy</h3><p class="one">Voice-to-text for Googlers: speak into any app, and Gemini Flash turns it into clean, formatted text.</p><p class="num"><b>4×</b><span>faster prompting</span></p><p class="press"><a href="https://github.com/ssiddharthsoni-spec/chirpy" target="_blank" rel="noopener">GitHub ↗</a></p></div><div><video class="media dark" src="media/chirpy.mp4" poster="media/chirpy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Dictating a prompt with Chirpy: spoken words turn into a formatted, numbered request"></video><img class="media still dark" src="media/chirpy-poster.jpg" alt="Chirpy"></div></div></li>
+      <li class="ti big" id="tryon"><span class="yr2">2025</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Try on You</h3><p class="one">Shoppers see clothes on a photo of themselves. Taken from engineering demo to the Google I/O stage in four months.</p><p class="num"><b>I/O 2025</b><span>launch</span></p><p class="press"><a href="https://www.youtube.com/watch?v=o8NiE3XMPrM" target="_blank" rel="noopener">Google I/O ’25 keynote ↗</a><a href="https://blog.google/products/shopping/google-shopping-ai-mode-virtual-try-on-update/" target="_blank" rel="noopener">Google blog ↗</a><a href="https://techcrunch.com/2025/05/20/google-adds-ai-powered-shopping-features-for-discovery-and-easy-check-out" target="_blank" rel="noopener">TechCrunch ↗</a></p></div><div><video class="media" src="media/toy.mp4" poster="media/toy-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Try on You: a model wearing different garments, and the try-on button on a product page"></video><img class="media still" src="media/toy-poster.jpg" alt="Try on You"></div></div></li>
+      <li class="ti big" id="spins"><span class="yr2">2024</span><div class="proj"><div class="pt"><p class="meta">UX lead, acting PM</p><h3>3D, 360 and generative video</h3><p class="one">Spins, generated videos and 3D models, so shoppers can see a product from every side before they buy.</p><p class="num"><b>1.1B+</b><span>impressions</span></p><p class="press"><a href="https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/" target="_blank" rel="noopener">Google Research ↗</a><a href="https://blog.google/products/shopping/google-generative-ai-marketing-features-may-2024/" target="_blank" rel="noopener">Google Marketing Live ’24 ↗</a></p></div><div><video class="media" src="media/spin.mp4" poster="media/spin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Product photos turned into a 360 spin, a generated video and a 3D model in a room"></video><img class="media still" src="media/spin-poster.jpg" alt="3D, 360 and generative video"></div></div></li>
+      <li class="ti big" id="magi"><span class="yr2">2023</span><div class="proj"><div class="pt"><p class="meta">UX lead, apparel</p><h3>Magi</h3><p class="one">Google Shopping’s first LLM experience. I led UX for apparel, one of three launch verticals for the generative Search work that became AI Overviews.</p><p class="num"><b>1 of 3</b><span>launch verticals</span></p><p class="press"><a href="https://blog.google/products/search/generative-ai-search/" target="_blank" rel="noopener">Search Labs launch ↗</a><a href="https://blog.google/products/shopping/google-search-generative-ai-holiday-gifts/" target="_blank" rel="noopener">Apparel in SGE ↗</a></p></div><div><video class="media" src="media/magi.mp4" poster="media/magi-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Google search for a commuter bike turning into generative shopping results, then a follow-up for e-bikes in red"></video><img class="media still" src="media/magi-poster.jpg" alt="Magi generative shopping results"></div></div></li>
+      <li class="ti big" id="trust"><span class="yr2">2020</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Merchant trust and local shopping</h3><p class="one">“In stock” and curbside signals during COVID-19, and trust signals that help people buy from stores they don’t know.</p><p class="num"><b>+50%</b><span>merchant viewer users</span></p><p class="press"><a href="https://blog.google/products/shopping/shop-safely-and-easily-stores-your-community/" target="_blank" rel="noopener">Local shopping ↗</a><a href="https://blog.google/products/shopping/shoptalk-2022/" target="_blank" rel="noopener">Trusted Store badge ↗</a></p></div><div><img class="media" src="media/trust.jpg" alt="The merchant page from 2020 to the 18-month vision" width="2048" height="1056" loading="lazy" decoding="async"></div></div></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2019</span><p>Joined Google: shopping for the Next Billion Users in India, Brazil, Indonesia and Mexico<span class="aside" aria-hidden="true">🌏 Big world, small screens.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2016</span><p>Intuit TurboTax: the first AI assistant, and the launch of TurboTax Live<span class="aside" aria-hidden="true">🧾 Made taxes a little less scary.</span></p></li>
       <li class="ti sm" tabindex="0"><span class="yr2">2015</span><p>Amazon Business: internal tools for customer service<span class="aside" aria-hidden="true">📦 Unglamorous tools, real impact.</span></p></li>
@@ -505,6 +557,44 @@ footer{background:#000;border-top:1px solid #ffffff12}
   </div>
 </section>
 
+<section class="band think" id="think" aria-labelledby="thinkh">
+  <div class="wrap">
+    <p class="lbl">Philosophy &amp; design leadership</p>
+    <h2 id="thinkh">How I think.</h2>
+
+    <div class="tk-ai">
+      <p class="tk-k">On designing AI</p>
+      <details class="bl" open><summary><span class="n">01</span><span class="t">It carries a responsibility beyond the product.</span><span class="pm" aria-hidden="true"></span></summary><p>What we build shapes how people learn, work and decide. I ask who benefits, who could be harmed, and where people should keep control.</p></details>
+      <details class="bl"><summary><span class="n">02</span><span class="t">Replacing people is not, by itself, progress.</span><span class="pm" aria-hidden="true"></span></summary><p>I judge automation by what it gives back: time, capability, and opportunities people didn’t have before.</p></details>
+      <details class="bl"><summary><span class="n">03</span><span class="t">Taste and systems, together.</span><span class="pm" aria-hidden="true"></span></summary><p>How it feels in the smallest interaction, how the technology works underneath, and how it fits into someone’s life.</p></details>
+    </div>
+
+    <p class="tk-k tk-k2">How I lead <span>Tap a card for the proof</span></p>
+    <div class="flips">
+      <button type="button" class="flip" aria-pressed="false">
+        <span class="fr"><span class="ic" aria-hidden="true">🧭</span><b>Extreme ownership, with a bias for action.</b><span>I take responsibility for the whole problem, step into gaps, and make decisions that move the team forward, even when the information is incomplete.</span><i>See the proof ↻</i></span>
+        <span class="bk"><span class="ip">In practice</span><b>Stepped in as acting PM on 3D and 360 when ours left, and set the 2024 Magi vision without PM support.</b><i>Back ↻</i></span>
+      </button>
+      <button type="button" class="flip" aria-pressed="false">
+        <span class="fr"><span class="ic" aria-hidden="true">🤝</span><b>Trust across every discipline.</b><span>I invest in understanding people across design, engineering, research and product. That trust lets us challenge each other honestly and resolve disagreements quickly.</span><i>See the proof ↻</i></span>
+        <span class="bk"><span class="ip">In practice</span><b>Partnered with 10+ product areas to ship merchant trust on 8 surfaces, and brought Try on You to YouTube, Ads, Images and Lens.</b><i>Back ↻</i></span>
+      </button>
+      <button type="button" class="flip" aria-pressed="false">
+        <span class="fr"><span class="ic" aria-hidden="true">🔭</span><b>A clear point of view, held openly.</b><span>I connect decisions across the broader system, make ideas tangible quickly, and adjust as we learn. Ownership also means giving others room to lead.</span><i>See the proof ↻</i></span>
+        <span class="bk"><span class="ip">In practice</span><b>Led 10+ designers across five workstreams on Generative Viewers, and built frameworks adopted by 8+ teams.</b><i>Back ↻</i></span>
+      </button>
+    </div>
+
+    <div class="tk-proof">
+      <figure class="stage2"><img src="media/stage.jpg" alt="Siddharth on stage presenting Try on You at Poshfest, with the Try it On slide on screen behind him" loading="lazy" width="881" height="613"><figcaption>Showing Try on You at Poshfest, the Poshmark conference, San Jose, 2025.</figcaption></figure>
+      <div class="qs2">
+        <p class="tk-k">What teammates said</p>
+        <blockquote>“He often encouraged us to lean into core user problems rather than making small surface-level improvements in quick succession.”<cite>Testimonial, Local Storefront</cite></blockquote>
+        <blockquote>“His work aligned to how Eng teams were building the effort, and proved critical to keeping the effort on track.”<cite>Testimonial, Local Storefront</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="band offc" id="off" aria-labelledby="offh">
   <div class="wrap">
     <p class="lbl">What I do outside of work</p>
@@ -555,6 +645,7 @@ footer{background:#000;border-top:1px solid #ffffff12}
     <div class="row">
       <a class="btn hot" href="https://www.linkedin.com/search/results/people/?keywords=Siddharth%20Soni%20Google" target="_blank" rel="noopener">LinkedIn →</a>
       <a class="btn" href="https://open.spotify.com/artist/2wVExA0S3l1d42jnnXAsY0" target="_blank" rel="noopener">My music on Spotify →</a>
+      <a class="btn" href="resume/">Résumé →</a>
       <button type="button" class="btn hi5" id="hi5"><span class="hand5" aria-hidden="true">✋</span><span id="hi5t">High five</span></button>
     </div>
   </div>
@@ -816,6 +907,9 @@ requestAnimationFrame(loop);
     try{initAudio();ac.resume();const t=ac.currentTime,s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;const g=ac.createGain();g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+.14)}catch(_){}
     if(RMq)return;const r=hi.getBoundingClientRect();for(let i=0;i<8;i++){const b=document.createElement('span');b.className='burst';b.textContent=['✨','👏','🙌'][i%3];b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top)+'px';const a=-Math.PI/2+(i-3.5)*.35;b.style.setProperty('--dx',Math.cos(a)*90+'px');b.style.setProperty('--dy',Math.sin(a)*90+'px');b.style.setProperty('--r',(i*40-140)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),850)}});
 })();
+
+/* ---------- how I think ---------- */
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>{const on=!f.classList.contains('on');f.classList.toggle('on',on);f.setAttribute('aria-pressed',on)}));
 /* ---------- count ups ---------- */
 {
  const io=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;io.unobserve(en.target);if(RM)continue;const el=en.target,to=+el.dataset.to,dp=+(el.dataset.dp||0),t0=performance.now();
