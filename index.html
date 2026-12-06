@@ -367,8 +367,8 @@ footer{background:#000;border-top:1px solid #ffffff12}
 
 /* one frame size for every project visual */
 .proj>div:last-child{width:100%;aspect-ratio:16/10;background:#1d1d20;border-radius:16px;padding:clamp(12px,1.6vw,22px);box-sizing:border-box;display:grid;place-items:center;overflow:hidden}
-.proj>div:last-child>.media{width:100%;height:100%;object-fit:contain;border-radius:8px;grid-area:1/1}
-.proj>div:last-child>.media.dark{border-radius:8px}
+.proj>div:last-child>.media{width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;border-radius:10px;grid-area:1/1;box-shadow:none}
+.proj>div:last-child>.media.dark{border-radius:10px}
 
 
 /* off the clock */
@@ -405,6 +405,45 @@ footer{background:#000;border-top:1px solid #ffffff12}
 #hMus:hover .ic{animation:bop .5s ease-in-out infinite alternate}
 @keyframes bop{to{transform:rotate(-10deg) translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.hc,.hc .ic,#hBox.hit,#hBox.hit .ic,#hNap.on .zz i,.hand span,#hMus:hover .ic{animation:none!important;transition:none}}
+
+/* ---- playful bits across the page ---- */
+.st2{cursor:pointer;border-radius:18px;padding:14px 16px;margin:-14px -16px;transition:background .2s}
+.st2:hover{background:#ffffff08}
+.st2:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.st2 .sub{display:grid}
+.st2 .sub>span{grid-area:1/1;transition:opacity .25s,transform .25s}
+.st2 .qp{opacity:0;transform:translateY(8px);color:var(--ink)}
+.st2.on .a{opacity:0;transform:translateY(-8px)}
+.st2.on .qp{opacity:1;transform:none}
+.st2 .hint{display:inline-block;margin-left:8px;font-size:13px;color:#5e5e64;transition:transform .4s}
+.st2.on .hint{transform:rotate(180deg)}
+.tline:after{content:"";position:absolute;left:calc(var(--yw) + var(--rw) / 2 - .5px);top:12px;width:1px;height:var(--fill,0px);background:var(--ink);transition:height .1s linear;pointer-events:none}
+.ti.big.seen:after{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 5px #ffffff14}
+.ti.big:after{transition:background .3s,box-shadow .3s}
+.proj{transition:transform .35s ease}
+.proj>div:last-child{transition:transform .35s ease;transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+.ti.sm{cursor:default;border-radius:10px}
+.ti.sm p{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.ti.sm .aside{color:var(--ink);font-size:14px;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.ti.sm:hover .aside,.ti.sm:focus .aside,.ti.sm.on .aside{opacity:1;transform:none}
+.ti.sm:hover .yr2,.ti.sm.on .yr2{color:var(--ink)}
+.fx{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font:500 13px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid #ffffff24;border-radius:99px;padding:7px 14px;cursor:pointer}
+.fx:hover{border-color:var(--ink)}
+.fx b{font-weight:600;font-variant-numeric:tabular-nums}
+.mag{transition:transform .2s ease}
+.mag .lk{display:inline-block}
+.mag:hover .lk{animation:wig .5s ease}
+@keyframes wig{25%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-6deg)}}
+.pwnote{margin-top:14px;font-size:14px;color:var(--mute)}
+.wavy i span{display:inline-block;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.wavy:hover i span{transform:translateY(-.12em)}
+.wavy:hover i span:nth-child(2){transition-delay:.04s}.wavy:hover i span:nth-child(3){transition-delay:.08s}.wavy:hover i span:nth-child(4){transition-delay:.12s}.wavy:hover i span:nth-child(5){transition-delay:.16s}
+.hi5 .hand5{display:inline-block;transform-origin:70% 80%}
+.hi5.go .hand5{animation:slap .45s ease}
+@keyframes slap{30%{transform:rotate(-25deg) scale(1.3)}60%{transform:rotate(10deg) scale(.95)}}
+.burst{position:fixed;pointer-events:none;z-index:90;font-size:20px;animation:burst .8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.st2 .sub>span,.proj>div:last-child,.ti.sm .aside,.mag:hover .lk,.wavy i span,.hi5.go .hand5,.burst{animation:none!important;transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -432,10 +471,10 @@ footer{background:#000;border-top:1px solid #ffffff12}
 </header>
 
 <section class="stats" id="short" aria-label="At a glance">
-  <div><b><span data-to="12">12</span>+ yrs</b><span>Google, Intuit TurboTax, Amazon</span></div>
-  <div><b>I/O 2025</b><span>Launched Try on You, the most shared story in Google Shopping's 15 years</span></div>
-  <div><b><span data-to="1.1" data-dp="1">1.1</span>B+</b><span>impressions on generative AI product spins</span></div>
-  <div><b>2023</b><span>UX lead for apparel in Google Shopping’s first LLM experience</span></div>
+  <div class="st2" tabindex="0" role="button" aria-pressed="false" data-q="Long enough to miss skeuomorphism a little."><b><span data-to="12">12</span>+ yrs</b><span>Google, Intuit TurboTax, Amazon</span></div>
+  <div class="st2" tabindex="0" role="button" aria-pressed="false" data-q="Yes, that I/O. The big stage."><b>I/O 2025</b><span>Launched Try on You, the most shared story in Google Shopping's 15 years</span></div>
+  <div class="st2" tabindex="0" role="button" aria-pressed="false" data-q="More views than Europe has people."><b><span data-to="1.1" data-dp="1">1.1</span>B+</b><span>impressions on generative AI product spins</span></div>
+  <div class="st2" tabindex="0" role="button" aria-pressed="false" data-q="Before anyone called it AI Overviews."><b>2023</b><span>UX lead for apparel in Google Shopping’s first LLM experience</span></div>
 </section>
 
 <section class="band" id="work">
@@ -448,18 +487,18 @@ footer{background:#000;border-top:1px solid #ffffff12}
       <li class="ti big" id="spins"><span class="yr2">2024</span><div class="proj"><div class="pt"><p class="meta">UX lead, acting PM</p><h3>3D, 360 and generative video</h3><p class="one">Spins, generated videos and 3D models, so shoppers can see a product from every side before they buy.</p><p class="num"><b>1.1B+</b><span>impressions</span></p></div><div><video class="media" src="media/spin.mp4" poster="media/spin-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Product photos turned into a 360 spin, a generated video and a 3D model in a room"></video><img class="media still" src="media/spin-poster.jpg" alt="3D, 360 and generative video"></div></div></li>
       <li class="ti big" id="magi"><span class="yr2">2023</span><div class="proj"><div class="pt"><p class="meta">UX lead, apparel</p><h3>Magi</h3><p class="one">Google Shopping’s first LLM experience. I led UX for apparel, one of three launch verticals for the generative Search work that became AI Overviews.</p><p class="num"><b>1 of 3</b><span>launch verticals</span></p></div><div><video class="media" src="media/magi.mp4" poster="media/magi-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A Google search for a commuter bike turning into generative shopping results, then a follow-up for e-bikes in red"></video><img class="media still" src="media/magi-poster.jpg" alt="Magi generative shopping results"></div></div></li>
       <li class="ti big" id="trust"><span class="yr2">2020</span><div class="proj"><div class="pt"><p class="meta">UX lead</p><h3>Merchant trust and local shopping</h3><p class="one">“In stock” and curbside signals during COVID-19, and trust signals that help people buy from stores they don’t know.</p><p class="num"><b>+50%</b><span>merchant viewer users</span></p></div><div><img class="media" src="media/trust.jpg" alt="The merchant page from 2020 to the 18-month vision" width="2048" height="1056" loading="lazy" decoding="async"></div></div></li>
-      <li class="ti sm"><span class="yr2">2019</span><p>Joined Google: shopping for the Next Billion Users in India, Brazil, Indonesia and Mexico</p></li>
-      <li class="ti sm"><span class="yr2">2016</span><p>Intuit TurboTax: the first AI assistant, and the launch of TurboTax Live</p></li>
-      <li class="ti sm"><span class="yr2">2015</span><p>Amazon Business: internal tools for customer service</p></li>
-      <li class="ti sm"><span class="yr2">2015</span><p>Co-founded a Do Not Disturb app, before phones had one</p></li>
-      <li class="ti sm"><span class="yr2">2014</span><p>Co-founded a dating app</p></li>
-      <li class="ti sm"><span class="yr2">2012</span><p>Actor in Bollywood</p></li>
-      <li class="ti sm"><span class="yr2">2011</span><p>Analyst at Vinyaasa Architecture</p></li>
+      <li class="ti sm" tabindex="0"><span class="yr2">2019</span><p>Joined Google: shopping for the Next Billion Users in India, Brazil, Indonesia and Mexico<span class="aside" aria-hidden="true">🌏 Big world, small screens.</span></p></li>
+      <li class="ti sm" tabindex="0"><span class="yr2">2016</span><p>Intuit TurboTax: the first AI assistant, and the launch of TurboTax Live<span class="aside" aria-hidden="true">🧾 Made taxes a little less scary.</span></p></li>
+      <li class="ti sm" tabindex="0"><span class="yr2">2015</span><p>Amazon Business: internal tools for customer service<span class="aside" aria-hidden="true">📦 Unglamorous tools, real impact.</span></p></li>
+      <li class="ti sm" tabindex="0"><span class="yr2">2015</span><p>Co-founded a Do Not Disturb app, before phones had one<span class="aside" aria-hidden="true">📵 Shh.</span></p></li>
+      <li class="ti sm" tabindex="0"><span class="yr2">2014</span><p>Co-founded a dating app<span class="aside" aria-hidden="true">💘 Swiped right on startups.</span></p></li>
+      <li class="ti sm" tabindex="0"><span class="yr2">2012</span><p>Actor in Bollywood<span class="aside" aria-hidden="true">🎬 Yes, really. Ask me about it.</span></p></li>
+      <li class="ti sm" tabindex="0"><span class="yr2">2011</span><p>Analyst at Vinyaasa Architecture<span class="aside" aria-hidden="true">📐 Where I learned to care about space.</span></p></li>
     </ol>
     <div class="also">
       <p class="lbl">Also building</p>
       <div class="arow">
-        <div><h3>Genebody</h3><p>My family’s natural body-care brand in India, which I help build on the side. Its first product, a breast care oil, took four years and 323+ formulas to get right.</p></div>
+        <div><h3>Genebody</h3><p>My family’s natural body-care brand in India, which I help build on the side. Its first product, a breast care oil, took four years and 323+ formulas to get right.</p><button type="button" class="fx" id="formula"><span>Mix a formula</span><b id="fxn" aria-live="polite"></b></button></div>
         <a class="btn" href="https://www.genebodycare.in" target="_blank" rel="noopener">genebodycare.in ↗</a>
       </div>
     </div>
@@ -503,18 +542,20 @@ footer{background:#000;border-top:1px solid #ffffff12}
   <div class="wrap ctaw">
     <h2>The details live in the full portfolio.</h2>
     <p>Process, decisions and outcomes for every project, slide by slide.</p>
-    <a class="btn hot" href="#portfolio" data-lock>Open the full portfolio ↗</a>
+    <a class="btn hot mag" href="#portfolio" data-lock><span class="lk" aria-hidden="true">🔒</span> Open the full portfolio ↗</a>
+    <p class="pwnote">It’s password protected because some of the work is confidential. Ask me for the password.</p>
   </div>
 </section>
 
 <section class="band contact" id="contact">
   <div class="wrap">
     <p class="lbl">Contact</p>
-    <h2>Let's build what gives <i>back.</i></h2>
+    <h2 class="wavy">Let's build what gives <i>back.</i></h2>
     <p style="max-width:34em;margin-top:22px;color:#d3cdd8">I'm interested in teams building AI that earns people's trust. If that's you, I'd love to talk.</p>
     <div class="row">
       <a class="btn hot" href="https://www.linkedin.com/search/results/people/?keywords=Siddharth%20Soni%20Google" target="_blank" rel="noopener">LinkedIn →</a>
       <a class="btn" href="https://open.spotify.com/artist/2wVExA0S3l1d42jnnXAsY0" target="_blank" rel="noopener">My music on Spotify →</a>
+      <button type="button" class="btn hi5" id="hi5"><span class="hand5" aria-hidden="true">✋</span><span id="hi5t">High five</span></button>
     </div>
   </div>
 </section>
@@ -733,6 +774,48 @@ requestAnimationFrame(loop);
   $('#hPok').addEventListener('click',()=>{let a,b;do{a=[ranks[Math.random()*13|0],suits[Math.random()*4|0]];b=[ranks[Math.random()*13|0],suits[Math.random()*4|0]]}while(a.join()===b.join());
     hand.innerHTML=[a,b].map(([r,su])=>`<span class="${su==='\u2665'||su==='\u2666'?'r':''}" aria-label="${r} of ${({'\u2660':'spades','\u2665':'hearts','\u2666':'diamonds','\u2663':'clubs'})[su]}">${r}${su}</span>`).join('')});
 })();
+
+/* ---------- playful bits across the page ---------- */
+(()=>{
+  const RMq=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // stats: tap to flip to a one-liner
+  document.querySelectorAll('.st2').forEach(d=>{
+    const sub=d.querySelector(':scope>span');sub.classList.add('sub');
+    sub.innerHTML=`<span class="a">${sub.innerHTML}</span><span class="qp">${d.dataset.q}</span>`;
+    const h=document.createElement('span');h.className='hint';h.textContent='↻';h.setAttribute('aria-hidden','true');d.querySelector('b').appendChild(h);
+    const t=()=>{const on=!d.classList.contains('on');d.classList.toggle('on',on);d.setAttribute('aria-pressed',on)};
+    d.addEventListener('click',t);d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});
+  });
+  // timeline: the rail fills as you scroll, dots light up
+  const tl=$('.tline'),bigs=[...document.querySelectorAll('.ti.big')];
+  const fill=()=>{if(!tl)return;const r=tl.getBoundingClientRect(),y=innerHeight*.55-r.top;tl.style.setProperty('--fill',Math.max(0,Math.min(r.height-24,y))+'px');
+    for(const b of bigs){const br=b.getBoundingClientRect();b.classList.toggle('seen',br.top<innerHeight*.55)}};
+  addEventListener('scroll',fill,{passive:true});addEventListener('resize',fill);fill();
+  // project numbers count up the first time you see them
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,m=b.textContent.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)(.*)$/);if(!m||RMq||/I\/O/.test(b.textContent))return;
+    const [,pre,num,post]=m,to=parseFloat(num),dp=(num.split('.')[1]||'').length,t0=performance.now();
+    const step=t=>{const k=Math.min(1,(t-t0)/900),v=to*(1-Math.pow(1-k,3));b.textContent=pre+v.toFixed(dp)+post;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+  document.querySelectorAll('.proj .num b').forEach(b=>io.observe(b));
+  // project visuals tilt toward the cursor
+  if(!RMq&&matchMedia('(hover:hover)').matches)document.querySelectorAll('.proj>div:last-child').forEach(f=>{
+    f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.setProperty('--ry',(x*6)+'deg');f.style.setProperty('--rx',(-y*6)+'deg')});
+    f.addEventListener('pointerleave',()=>{f.style.setProperty('--ry','0deg');f.style.setProperty('--rx','0deg')});
+  });
+  // early path: tap shows the aside on touch screens
+  document.querySelectorAll('.ti.sm').forEach(li=>li.addEventListener('click',()=>li.classList.toggle('on')));
+  // Genebody: mix formulas until one works
+  const fx=$('#formula'),fxn=$('#fxn');let mixing=false;
+  fx.addEventListener('click',()=>{if(mixing)return;mixing=true;let n=0;const go=()=>{n+=Math.max(1,Math.round((323-n)/14));if(n>=323){n=323;fxn.textContent='#323 ✓ That’s the one.';fx.querySelector('span').textContent='Mix again';mixing=false;return}fxn.textContent='#'+n+(n%3?' ✗':' ✗ too oily');setTimeout(go,RMq?0:35)};fxn.textContent='';go()});
+  // CTA button leans toward the cursor
+  document.querySelectorAll('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{if(RMq)return;const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')});
+  // contact: wavy word, high fives
+  const w=$('.wavy i');if(w)w.innerHTML=[...w.textContent].map(c=>`<span>${c}</span>`).join('');
+  const hi=$('#hi5'),hit=$('#hi5t');let hn=0;
+  const hiLines=['High five','Nice. 1 high five','2. We’re a team now.','3. Okay, let’s actually talk.','4. LinkedIn is right there →'];
+  hi.addEventListener('click',e=>{hn++;hit.textContent=hn<hiLines.length?hiLines[hn]:`${hn} high fives. Legend.`;hi.classList.remove('go');void hi.offsetWidth;hi.classList.add('go');
+    try{initAudio();ac.resume();const t=ac.currentTime,s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2200;const g=ac.createGain();g.gain.setValueAtTime(.8,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+.14)}catch(_){}
+    if(RMq)return;const r=hi.getBoundingClientRect();for(let i=0;i<8;i++){const b=document.createElement('span');b.className='burst';b.textContent=['✨','👏','🙌'][i%3];b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top)+'px';const a=-Math.PI/2+(i-3.5)*.35;b.style.setProperty('--dx',Math.cos(a)*90+'px');b.style.setProperty('--dy',Math.sin(a)*90+'px');b.style.setProperty('--r',(i*40-140)+'deg');document.body.appendChild(b);setTimeout(()=>b.remove(),850)}});
+})();
 /* ---------- count ups ---------- */
 {
  const io=new IntersectionObserver(es=>{for(const en of es){if(!en.isIntersecting)continue;io.unobserve(en.target);if(RM)continue;const el=en.target,to=+el.dataset.to,dp=+(el.dataset.dp||0),t0=performance.now();
@@ -753,7 +836,7 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.
 <div class="pw" id="pw" role="dialog" aria-modal="true" aria-labelledby="pwt">
   <form id="pwf" autocomplete="off">
     <h3 id="pwt">Full portfolio</h3>
-    <p>The case studies include confidential work. Enter the password to open them.</p>
+    <p>The case studies include confidential work. Enter the password to open them. Don’t have it? Ask me on LinkedIn.</p>
     <input id="pwi" type="password" placeholder="Password" aria-label="Password">
     <div class="err" id="pwe" aria-live="polite"></div>
     <div class="row"><button type="button" class="x" id="pwx">Cancel</button><button type="submit" class="go">Open ↗</button></div>
