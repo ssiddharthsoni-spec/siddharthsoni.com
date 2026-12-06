@@ -370,19 +370,10 @@ footer{background:#000;border-top:1px solid #ffffff12}
 .proj>div:last-child>.media{width:100%;height:100%;object-fit:contain;border-radius:8px;grid-area:1/1}
 .proj>div:last-child>.media.dark{border-radius:8px}
 
-.spot{margin-top:22px;max-width:440px}
-.src{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.src span{font-size:13px;color:var(--mute);margin-right:4px}
-.src button{font:500 13px Inter,sans-serif;color:var(--mute);background:transparent;border:1px solid #ffffff1f;border-radius:99px;padding:7px 13px;cursor:pointer}
-.src button:hover{color:var(--ink);border-color:#ffffff55}
-.src button.on{color:#0b0b0c;background:var(--ink);border-color:var(--ink)}
-.spot:not(.ready) .src button[data-src=spotify]{opacity:.5;pointer-events:none}
+.spot{margin-top:18px;max-width:440px}
 .spot.nosp{display:none}
-.src .skip{margin-left:auto;border-color:transparent}
-.src .skip:hover{border-color:#ffffff55}
-.spot:not(.ready) .skip{display:none}
 .spframe{height:0;overflow:hidden;transition:height .3s ease,margin .3s ease;border-radius:12px}
-.spframe.on{height:80px;margin-top:12px}
+.spframe.on{height:80px}
 .spframe iframe{display:block;border:0;border-radius:12px}
 </style>
 </head>
@@ -408,7 +399,6 @@ footer{background:#000;border-top:1px solid #ffffff12}
       <a class="btn" href="#portfolio" data-lock>Full portfolio ↗</a>
     </div>
     <div class="spot" id="spot">
-      <div class="src" role="group" aria-label="What the record plays"><span>On the deck</span><button type="button" data-src="spotify" class="on" aria-pressed="true">My music · Sidmix</button><button type="button" data-src="beat" aria-pressed="false">House beat</button><button type="button" class="skip" id="skip" aria-label="Next song">Next song ›</button></div>
       <div class="spframe" id="spframe"><div id="spEmbed"></div></div>
     </div>
   </div>
@@ -502,7 +492,7 @@ function horn(){
     for(const hz of [466,587,698]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(hz,t0);if(k===2)o.frequency.linearRampToValueAtTime(hz*.94,t0+len);o.connect(f);o.start(t0);o.stop(t0+len)}}
 }
 function rewind(){
-  if(!ac||src!=='beat'){toast('Rewind works on the house beat');return}const t=ac.currentTime;
+  if(src==='spotify'&&sp){sp.seek(0);toast('Pull up! Rewind ↺');return}if(!ac)return;const t=ac.currentTime;
   bus.frequency.cancelScheduledValues(t);bus.frequency.setValueAtTime(20000,t);bus.frequency.exponentialRampToValueAtTime(300,t+.45);bus.frequency.exponentialRampToValueAtTime(20000,t+.9);
   const s=ac.createBufferSource();s.buffer=nb;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(5000,t);f.frequency.exponentialRampToValueAtTime(200,t+.6);
   const g=ac.createGain();g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);s.connect(f).connect(g).connect(master);s.start(t);s.stop(t+.72);
@@ -511,9 +501,9 @@ function rewind(){
 }
 let src='spotify',sp=null,spReady=false,spStarted=false,spOn=false,quiet=false,songI=0,ending=false;
 // Sidmix songs, played in this order; the next one starts when a song ends
-const SONGS=['6QXAsfCFIQS30Me6QWEPjB','1zSwQHH5I7icCKVzVKMq9V','1mrM6be3pEKjevovbsrm51','25ryvJ2jR8j6UjMKAeiEl2','4Wsc8HOuz1tALhotkbdcL0'].map(id=>'spotify:track:'+id);
+const SONGS=['spotify:track:1zSwQHH5I7icCKVzVKMq9V']; // OK Fred, by Sidmix
 function nextSong(){if(!sp)return;songI=(songI+1)%SONGS.length;quiet=true;setTimeout(()=>quiet=false,1500);sp.loadUri(SONGS[songI]);spStarted=true;setTimeout(()=>{sp.play();if(!playing){playing=true;paint(true)}},400)}
-$('#skip').addEventListener('click',()=>{if(src!=='spotify')setSrc('spotify');nextSong()});
+
 function beat(on){
   if(on){try{initAudio();ac.resume();bus.frequency.cancelScheduledValues(ac.currentTime);bus.frequency.setValueAtTime(20000,ac.currentTime);master.gain.setTargetAtTime(.5,ac.currentTime,.02);nextT=ac.currentTime+.35;step=0;clearInterval(timer);timer=setInterval(sched,25)}catch(e){}}
   else{clearInterval(timer);if(master&&ac){master.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{if(!(playing&&src==='beat')&&master)master.gain.value=.5},300)}}
@@ -531,11 +521,11 @@ function setPlay(on){
 function setSrc(v){
   if(v==='spotify'&&!spReady)return;
   const was=playing;if(was)setPlay(false);
-  src=v;document.querySelectorAll('.src button').forEach(b=>{const on=b.dataset.src===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  src=v;
   $('#spframe').classList.toggle('on',v==='spotify');
   if(was)setPlay(true);
 }
-document.querySelectorAll('.src button').forEach(b=>b.addEventListener('click',()=>setSrc(b.dataset.src)));
+
 // Spotify's embed player; if it can't load, the record falls back to the built-in beat
 window.onSpotifyIframeApiReady=api=>{
   api.createController($('#spEmbed'),{uri:SONGS[0],width:'100%',height:80},c=>{
@@ -554,7 +544,7 @@ const cv=$('#deck'),cx=cv.getContext('2d');
 let REST=-0.4,W=0,H=0,dpr=1,grooves=null,rot=0,spd=0,arm=-0.4,px=-1,py=-1,geo={},table=[];
 let mode=null,lastA=0,downX=0,downY=0,moved=0,back=0,overArm=false,overFader=false,overLabel=false,flash=0,toastT=0,toastMsg='',tipI=0,touched=false;
 const tipsAll=['Drag the needle onto the record','Grab the record to scratch','Spin it backwards for a rewind','Tap the label for an air horn','Slide the pitch to change the tempo'];
-const tipsSp=['Drag the needle on to play my music','Grab the record to scratch','Tap the label for an air horn','Switch to the house beat to play with the pitch'];
+const tipsSp=['Drag the needle on to play OK Fred','Grab the record to scratch','Spin it backwards to start the song over','Tap the label for an air horn'];
 let tips=tipsAll;
 function toast(m){toastMsg=m;toastT=performance.now()}
 function tipAt(a){const {R,x,y}=geo,px0=x+R*1.08,py0=y-R*.92,tx=-R*.26,ty=R*1.18,c=Math.cos(a),s=Math.sin(a);return [px0+tx*c-ty*s,py0+tx*s+ty*c]}
