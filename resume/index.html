@@ -35,6 +35,9 @@ h1{font:500 clamp(48px,8vw,96px)/.95 'Inter Tight',sans-serif;letter-spacing:-.0
 .meta a{text-decoration:none;border-bottom:1px solid #ffffff40}
 .meta a:hover{border-color:var(--ink)}
 .sum{margin:28px 0 0;font:400 clamp(19px,2.1vw,24px)/1.45 'Inter Tight',sans-serif;letter-spacing:-.015em;max-width:36em}
+.human{margin:22px 0 0;padding:18px 22px;border-left:2px solid var(--ink);max-width:40em}
+.human .hk{margin:0 0 4px;font-size:13px;color:var(--mute)}
+.human p:not(.hk){margin:0;color:var(--soft);font-size:16px;line-height:1.55}
 .quick{display:none;margin:28px 0 0;padding:22px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
 .quick p{margin:0 0 6px;color:var(--mute);font-size:13px}
 .quick ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
@@ -72,6 +75,7 @@ h2{font:500 13px Inter,sans-serif;color:var(--mute);margin:clamp(44px,6vw,64px) 
   :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--soft:#222;--line:#ddd}
   body{font-size:10pt;line-height:1.35}
   .top,.foot,.quick{display:none!important}
+  .human{padding:4pt 0 4pt 10pt;margin-top:8pt}.human p{font-size:9.5pt!important}
   body.short .full{display:block!important}
   main{padding:0;max-width:none}
   h1{font-size:26pt}
@@ -99,6 +103,10 @@ h2{font:500 13px Inter,sans-serif;color:var(--mute);margin:clamp(44px,6vw,64px) 
     <h1>Siddharth Soni</h1>
     <p class="meta">Product Designer &amp; AI Experience Lead · New York, NY · <a href="mailto:ssiddharthsoni@gmail.com">ssiddharthsoni@gmail.com</a></p>
     <p class="sum">Product Designer and Builder with 12+ years of experience leading 0-1 Generative AI, financial technology, and enterprise platform experiences across Google, Intuit TurboTax, and Amazon. Proven track record of scaling AI capabilities to billions of users, designing complex financial workflows, and combining deep systems design with hands-on prototyping.</p>
+    <div class="human">
+      <p class="hk">The human version</p>
+      <p>I’m obsessed with the problem under the problem: I keep asking why until I find what people feel but can’t name, then make it real fast enough for a team to believe in it. Former Bollywood actor, amateur boxer, serious napper, and I make house music as Sidmix.</p>
+    </div>
   </header>
 
   <section class="quick" aria-label="The 30-second version">
