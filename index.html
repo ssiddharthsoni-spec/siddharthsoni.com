@@ -827,6 +827,12 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
 #bar{background:#c3b6ec}
 
 @media (max-width:640px){.deckui{width:calc(100% - 32px)}.deckui .pads{flex-wrap:nowrap;width:100%;gap:6px}.deckui .pads button{flex:1 1 0;justify-content:center;padding:10px 4px;font-size:13px;min-width:0}}
+
+nav .btn.play{border-color:transparent!important;background:transparent!important;color:var(--mute)!important;min-height:36px;padding:0 12px}
+nav .btn.play:hover{color:var(--ink)!important;background:#0000000a!important}
+nav.night .btn.play:hover{background:#ffffff12!important}
+nav .btn.play.on{background:var(--ink)!important;color:#f8f5f0!important}
+nav.night .btn.play.on{color:#0e1730!important}
 </style>
 </head>
 <body>
@@ -838,7 +844,7 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
 <nav aria-label="Main">
   <a class="logo" href="#top">SS<i></i></a>
   <div class="links">
-    <a href="#work">Work</a><a href="#think">How I think</a><a href="resume/">Résumé</a><a href="#portfolio" data-lock>Full portfolio ↗︎</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="#think">How I think</a><a href="resume/index.html">Résumé</a><a href="#portfolio" data-lock>Full portfolio ↗︎</a><a href="#contact">Contact</a>
   </div>
   <button class="btn play" id="play2" aria-pressed="false"><span class="eq"><b></b><b></b><b></b></span><span>Play</span></button>
 </nav>
@@ -982,7 +988,7 @@ nav.night .btn.on{background:var(--ink);color:#0e1730}
     <div class="row">
       <a class="btn hot" href="https://www.linkedin.com/in/designtoinfluence/" target="_blank" rel="noopener">LinkedIn →︎</a>
       <a class="btn" href="https://open.spotify.com/artist/2wVExA0S3l1d42jnnXAsY0" target="_blank" rel="noopener">My music on Spotify →︎</a>
-      <a class="btn" href="resume/">Résumé →︎</a>
+      <a class="btn" href="resume/index.html">Résumé →︎</a>
       <button type="button" class="btn hi5" id="hi5"><span class="hand5" aria-hidden="true"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10V4.5a1.2 1.2 0 0 1 2.4 0V9m0-5.5V3a1.2 1.2 0 0 1 2.4 0v6m0-5a1.2 1.2 0 0 1 2.4 0v6.5m0-3.5a1.2 1.2 0 0 1 2.4 0V12a6 6 0 0 1-6 6h-.4a5.6 5.6 0 0 1-4.3-2L3 12.3a1.3 1.3 0 0 1 2-1.6l2 1.8"/></svg></span><span id="hi5t">High five</span></button>
     </div>
   </div>
