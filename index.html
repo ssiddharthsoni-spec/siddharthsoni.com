@@ -1017,7 +1017,7 @@ function initAudio(){
   trkHP=ac.createBiquadFilter();trkHP.type='highpass';trkHP.frequency.value=20;trkGain=ac.createGain();trkGain.gain.value=1.5;trkHP.connect(bus);trkGain.connect(trkHP);
   const verb=ac.createConvolver(),len=Math.floor(ac.sampleRate*2.6),ir=ac.createBuffer(2,len,ac.sampleRate),pre=Math.floor(ac.sampleRate*.018);
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=pre;i<len;i++){const k=(i-pre)/(len-pre);d[i]=(Math.random()*2-1)*Math.pow(1-k,3.2)*(i<pre+ac.sampleRate*.08?1.25:1)}}
-  verb.buffer=ir;const vlp=ac.createBiquadFilter();vlp.type='lowpass';vlp.frequency.value=6500;const vhp=ac.createBiquadFilter();vhp.type='highpass';vhp.frequency.value=180;const wet=ac.createGain();wet.gain.value=.32;
+  verb.buffer=ir;const vlp=ac.createBiquadFilter();vlp.type='lowpass';vlp.frequency.value=6500;const vhp=ac.createBiquadFilter();vhp.type='highpass';vhp.frequency.value=180;const wet=ac.createGain();wet.gain.value=.4;
   trkGain.connect(vhp);vhp.connect(verb);verb.connect(vlp);vlp.connect(wet);wet.connect(trkHP);loadTrack();
   echoIn=ac.createGain();echoIn.gain.value=0;const dl=ac.createDelay(1);dl.delayTime.value=60/BASE*.75;const fb=ac.createGain();fb.gain.value=.48;const ef=ac.createBiquadFilter();ef.type='bandpass';ef.frequency.value=1400;ef.Q.value=.6;
   bus.connect(echoIn);echoIn.connect(dl);dl.connect(ef).connect(fb).connect(dl);ef.connect(master);
