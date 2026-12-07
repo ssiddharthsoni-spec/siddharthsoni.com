@@ -843,6 +843,22 @@ nav.night .btn.play.on{color:#0e1730!important}
 .contact .hi5 .hand5{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff9;color:#8a3a1e}
 
 a.watch{text-decoration:none}
+
+/* performance */
+body:after{display:none!important}
+#cur{mix-blend-mode:normal!important;border-color:var(--coral)!important;will-change:transform}
+.pads button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#ffffffd9!important}
+.lead2{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#ffffffd9!important}
+.media{mix-blend-mode:normal!important}
+.marq div{will-change:transform}
+
+#snooze{visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+body.napping #snooze{visibility:visible;transition:opacity .5s,visibility 0s}
+#snooze .moon{animation-play-state:paused}
+body.napping #snooze .moon{animation-play-state:running}
+.typing i{animation-play-state:paused}
+.typing.on i{animation-play-state:running}
+#cur{border-color:#1c1a17!important;box-shadow:0 0 0 1px #ffffff8c}
 </style>
 </head>
 <body>
@@ -1121,6 +1137,7 @@ $('#play2').addEventListener('click',()=>setPlay(!playing));
 
 /* ---------- turntable ---------- */
 const cv=$('#deck'),cx=cv.getContext('2d');
+let shadowSp=null,shadowPad=0,heroVis=true,looping=false;
 let REST=-0.4,W=0,H=0,dpr=1,grooves=null,rot=0,spd=0,arm=-0.4,px=-1,py=-1,geo={},table=[];
 let mode=null,lastA=0,downX=0,downY=0,moved=0,back=0,overArm=false,overFader=false,overLabel=false,flash=0,toastT=0,toastMsg='',tipI=0,touched=false;
 const tipsAll=['Drag the needle onto the record','Grab the record to scratch','Spin it backwards to rewind','Tap the label for a scratch','Slide the pitch to change the tempo'];
@@ -1132,7 +1149,7 @@ function armFor(r){let best=REST,bd=1e9;for(const [a,d] of table){const e=Math.a
 const fader=()=>{const {R,x,y}=geo;return {x:x+R*1.26,y0:y-R*.05,y1:y+R*.85}};
 const pitchY=()=>{const f=fader();return f.y0+(f.y1-f.y0)*(1-(pitch-.8)/.45)};
 function layout(){
-  const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);
+  const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,1.5);
   cv.width=W*dpr;cv.height=H*dpr;
   const phone=W<640;
   const R=phone?Math.min(W*.36,200):Math.min(H*.3,W*.18);
@@ -1150,6 +1167,9 @@ function layout(){
   for(const t of [.55,.7,.84]){c.strokeStyle='rgba(0,0,0,.7)';c.lineWidth=3;c.beginPath();c.arc(0,0,R*t,0,7);c.stroke()}
   c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1.5;c.beginPath();c.arc(0,0,R-1,0,7);c.stroke();
   grooves=g;
+  const sp=Math.ceil(R*.5),sg2=document.createElement('canvas'),ss=Math.ceil((R*2+sp*2)*dpr);sg2.width=sg2.height=ss;
+  const sc=sg2.getContext('2d');sc.scale(dpr,dpr);sc.shadowColor='rgba(0,0,0,.6)';sc.shadowBlur=40;sc.shadowOffsetY=20+R*4;
+  sc.fillStyle='#000';sc.beginPath();sc.arc(R+sp,R+sp-R*4,R*.99,0,7);sc.fill();shadowSp=sg2;shadowPad=sp;
 }
 function draw(t){
   const {R,x,y}=geo;
@@ -1158,11 +1178,11 @@ function draw(t){
   if(playing&&ac){const now=ac.currentTime;beatTimes=beatTimes.filter(b=>b>now-.5);for(const b of beatTimes){const d=now-b;if(d>=0&&d<.25)pulse=Math.max(pulse,1-d/.25)}}
   flash*=.92;
   const gl=cx.createRadialGradient(x,y,R*.6,x,y,R*1.6);gl.addColorStop(0,`rgba(140,120,200,${.10+pulse*.06+flash*.12})`);gl.addColorStop(1,'rgba(140,120,200,0)');
-  cx.fillStyle=gl;cx.fillRect(0,0,W,H);
+  cx.fillStyle=gl;cx.fillRect(x-R*1.6,y-R*1.6,R*3.2,R*3.2);
   cx.fillStyle='rgba(20,18,28,.08)';cx.beginPath();cx.arc(x,y+R*.04,R*1.06,0,7);cx.fill();cx.fillStyle='#1c1a22';cx.beginPath();cx.arc(x,y,R*1.03,0,7);cx.fill();
   cx.save();cx.translate(x,y);
-  cx.shadowColor='rgba(0,0,0,.6)';cx.shadowBlur=40;cx.shadowOffsetY=20;
-  cx.rotate(rot);cx.drawImage(grooves,-R,-R,R*2,R*2);cx.shadowColor='transparent';
+  if(shadowSp)cx.drawImage(shadowSp,-R-shadowPad,-R-shadowPad,R*2+shadowPad*2,R*2+shadowPad*2);
+  cx.rotate(rot);cx.drawImage(grooves,-R,-R,R*2,R*2);
   const L=R*.33*(1+pulse*.035+flash*.08+(overLabel?.02:0));
   const lg=cx.createRadialGradient(-L*.3,-L*.3,0,0,0,L);lg.addColorStop(0,flash>.3?'#ffffff':'#f4f4f4');lg.addColorStop(1,'#c9c9cc');
   cx.fillStyle=lg;cx.beginPath();cx.arc(0,0,L,0,7);cx.fill();
@@ -1207,11 +1227,18 @@ function draw(t){
   if(toastMsg&&t-toastT<1400){const a=Math.min(1,(1400-(t-toastT))/300);cx.font="600 15px 'Inter Tight', Inter, sans-serif";cx.fillStyle=`rgba(255,255,255,${a})`;cx.fillText(toastMsg,x,ty)}
   else{const k=Math.floor(t/3200)%tips.length,ph=(t%3200)/3200,a=Math.min(1,ph*6,(1-ph)*6)*.6;cx.font="500 13px Inter, sans-serif";cx.fillStyle=`rgba(244,241,236,${a})`;cx.fillText(tips[(touched&&k===0)?1:k],x,ty)}
 }
+let lastDraw=0;
 function loop(t){
+  if(!playing&&!mode&&!braking&&flash<.02&&t-lastDraw<30){requestAnimationFrame(loop);return}
+  lastDraw=t;
   if(mode!=='scratch'){const want=braking?0:playing?0.035*pitch:0.004;spd+=(want-spd)*.03;rot+=spd}
   if(scrG&&mode!=='scratch')scrG.gain.setTargetAtTime(0,ac.currentTime,.03);
-  draw(t);requestAnimationFrame(loop);
+  draw(t);
+  if(heroVis&&!document.hidden)requestAnimationFrame(loop);else looping=false;
 }
+function kick(){if(!looping&&heroVis&&!document.hidden){looping=true;requestAnimationFrame(loop)}}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;kick()}).observe(cv);
+document.addEventListener('visibilitychange',kick);
 const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 const angAt=(X,Y)=>Math.atan2(Y-geo.y,X-geo.x);
 function nearArm(X,Y){
@@ -1262,7 +1289,7 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,button,a'))re
 const ro=new ResizeObserver(()=>{layout();draw(0)});ro.observe(cv);
 layout();
 if(document.fonts)document.fonts.ready.then(()=>draw(0));
-requestAnimationFrame(loop);
+kick();
 
 
 /* ---------- off the clock ---------- */
@@ -1399,7 +1426,8 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.
 {
  const c=$('#cur');let x=-100,y=-100,tx=-100,ty=-100;
  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;c.classList.toggle('big',!!e.target.closest('a,button,.sleeve,#deck,.cubeWrap'))});
- const f=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.transform=`translate(${x}px,${y}px)`;requestAnimationFrame(f)};f();
+ let run=false;const f=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.transform=`translate3d(${x}px,${y}px,0)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(f);else run=false};
+ addEventListener('pointermove',()=>{if(!run){run=true;requestAnimationFrame(f)}},{passive:true});
 }
 }
 </script>
@@ -1431,6 +1459,13 @@ f.addEventListener('submit',async ev=>{ev.preventDefault();
     close();const w=window.open(u,'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=u;
   }catch(_){e.textContent='That password didn\u2019t work. Try again.';m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');i.select()}
 });})();
+
+/* ---------- performance: only play videos that are on screen ---------- */
+(()=>{const vs=document.querySelectorAll('video');if(!('IntersectionObserver' in window))return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!document.hidden){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else v.pause()}),{rootMargin:'100px'});
+  vs.forEach(v=>{v.pause();io.observe(v)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)vs.forEach(v=>v.pause());else vs.forEach(v=>{const r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const p=v.play();if(p&&p.catch)p.catch(()=>{})}})});
+})();
 </script>
 </body>
 </html>
