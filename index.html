@@ -847,7 +847,8 @@ a.watch{text-decoration:none}
 /* performance */
 body:after{display:none!important}
 #cur{mix-blend-mode:normal!important;border-color:var(--coral)!important;will-change:transform}
-.pads button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#ffffffd9!important}
+.pads button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#ffffffd9}
+.pads button.hit,.pads button.latch,.pads button:active{background:var(--ink);color:#f8f5f0;border-color:var(--ink)}
 .lead2{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#ffffff0f!important}
 .media{mix-blend-mode:normal!important}
 .marq div{will-change:transform}
@@ -1168,7 +1169,7 @@ function layout(){
   c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1.5;c.beginPath();c.arc(0,0,R-1,0,7);c.stroke();
   grooves=g;
   const sp=Math.ceil(R*.5),sg2=document.createElement('canvas'),ss=Math.ceil((R*2+sp*2)*dpr);sg2.width=sg2.height=ss;
-  const sc=sg2.getContext('2d');sc.scale(dpr,dpr);sc.shadowColor='rgba(0,0,0,.6)';sc.shadowBlur=40;sc.shadowOffsetY=20+R*4;
+  const sc=sg2.getContext('2d');sc.scale(dpr,dpr);sc.shadowColor='rgba(0,0,0,.6)';sc.shadowBlur=40*dpr;sc.shadowOffsetY=(20+R*4)*dpr;
   sc.fillStyle='#000';sc.beginPath();sc.arc(R+sp,R+sp-R*4,R*.99,0,7);sc.fill();shadowSp=sg2;shadowPad=sp;
 }
 function draw(t){
