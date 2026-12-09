@@ -1037,9 +1037,17 @@ const STY={hiphop:{n:'Lo-fi',bpm:80,lp:9000}};
 const style='hiphop';let BASE=STY.hiphop.bpm;
 let nb,master,bus,scrG=null,scrF=null,echoIn=null,fxFilter=false,dropEnd=-1,braking=false;
 let unlocked=false;
-function unlockIOS(){if(unlocked)return;unlocked=true;try{const a=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');a.setAttribute('playsinline','');a.loop=true;a.volume=0;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}
+let sil=null,suspT=0;
+function silentClip(){if(sil)return sil;const n=8000,b=new Uint8Array(44+n),v=new DataView(b.buffer);
+  [[0,0x52494646,0],[4,36+n,1],[8,0x57415645,0],[12,0x666d7420,0],[16,16,1],[24,8000,1],[28,8000,1],[36,0x64617461,0],[40,n,1]].forEach(([o,x,le])=>v.setUint32(o,x,!!le));
+  v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint16(32,1,true);v.setUint16(34,8,true);b.fill(128,44);
+  sil=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));sil.setAttribute('playsinline','');sil.loop=true;sil.volume=0;return sil}
+function silence(on){try{const a=silentClip();if(on){const p=a.play();if(p&&p.catch)p.catch(()=>{})}else a.pause()}catch(_){}}
+/* let the audio engine sleep when nothing is sounding */
+function restAudio(){clearTimeout(suspT);suspT=setTimeout(()=>{if(!ac||ac.state!=='running')return;if(playing||mode||braking){restAudio();return}try{ac.suspend()}catch(_){}},2500)}
+function unlockIOS(){if(unlocked)return;unlocked=true;
   try{if('audioSession' in navigator)navigator.audioSession.type='playback'}catch(_){}}
-['touchend','pointerdown','click','keydown'].forEach(ev=>addEventListener(ev,()=>{unlockIOS();if(ac&&ac.state!=='running')ac.resume()},{capture:true,passive:true}));
+['touchend','pointerdown','click','keydown'].forEach(ev=>addEventListener(ev,()=>{unlockIOS();if(ac&&ac.state!=='running')ac.resume();restAudio()},{capture:true,passive:true}));
 function initAudio(){
   if(ac)return;
   ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -1049,10 +1057,10 @@ function initAudio(){
   const s=ac.createBufferSource();s.buffer=nb;s.loop=true;scrF=ac.createBiquadFilter();scrF.type='bandpass';scrF.Q.value=6;scrG=ac.createGain();scrG.gain.value=0;
   s.connect(scrF).connect(scrG).connect(master);s.start();
   trkHP=ac.createBiquadFilter();trkHP.type='highpass';trkHP.frequency.value=20;trkGain=ac.createGain();trkGain.gain.value=1.5;trkHP.connect(bus);trkGain.connect(trkHP);
-  const verb=ac.createConvolver(),len=Math.floor(ac.sampleRate*2.6),ir=ac.createBuffer(2,len,ac.sampleRate),pre=Math.floor(ac.sampleRate*.018);
+  setTimeout(()=>{const verb=ac.createConvolver(),len=Math.floor(ac.sampleRate*2.6),ir=ac.createBuffer(2,len,ac.sampleRate),pre=Math.floor(ac.sampleRate*.018);
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=pre;i<len;i++){const k=(i-pre)/(len-pre);d[i]=(Math.random()*2-1)*Math.pow(1-k,3.2)*(i<pre+ac.sampleRate*.08?1.25:1)}}
   verb.buffer=ir;const vlp=ac.createBiquadFilter();vlp.type='lowpass';vlp.frequency.value=6500;const vhp=ac.createBiquadFilter();vhp.type='highpass';vhp.frequency.value=180;const wet=ac.createGain();wet.gain.value=.4;
-  trkGain.connect(vhp);vhp.connect(verb);verb.connect(vlp);vlp.connect(wet);wet.connect(trkHP);loadTrack();
+  trkGain.connect(vhp);vhp.connect(verb);verb.connect(vlp);vlp.connect(wet);wet.connect(trkHP)},250);loadTrack();
   echoIn=ac.createGain();echoIn.gain.value=0;const dl=ac.createDelay(1);dl.delayTime.value=60/BASE*.75;const fb=ac.createGain();fb.gain.value=.48;const ef=ac.createBiquadFilter();ef.type='bandpass';ef.frequency.value=1400;ef.Q.value=.6;
   bus.connect(echoIn);echoIn.connect(dl);dl.connect(ef).connect(fb).connect(dl);ef.connect(master);
 }
@@ -1131,7 +1139,7 @@ function paint(on){
 }
 function setPlay(on){
   playing=on;paint(on);
-  beat(on);
+  beat(on);silence(on);restAudio();
 }
 $('#play').addEventListener('click',()=>setPlay(!playing));
 $('#play2').addEventListener('click',()=>setPlay(!playing));
