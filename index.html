@@ -1245,9 +1245,9 @@ function loop(t){
   draw(t);
   if(heroVis&&!document.hidden)requestAnimationFrame(loop);else looping=false;
 }
-function kick(){if(!looping&&heroVis&&!document.hidden){looping=true;requestAnimationFrame(loop)}}
-if('IntersectionObserver' in window)new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;kick()}).observe(cv);
-document.addEventListener('visibilitychange',kick);
+function wakeLoop(){if(!looping&&heroVis&&!document.hidden){looping=true;requestAnimationFrame(loop)}}
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;wakeLoop()}).observe(cv);
+document.addEventListener('visibilitychange',wakeLoop);
 const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 const angAt=(X,Y)=>Math.atan2(Y-geo.y,X-geo.x);
 function nearArm(X,Y){
@@ -1298,7 +1298,7 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea,button,a'))re
 const ro=new ResizeObserver(()=>{layout();draw(0)});ro.observe(cv);
 layout();
 if(document.fonts)document.fonts.ready.then(()=>draw(0));
-kick();
+wakeLoop();
 
 
 /* ---------- off the clock ---------- */
